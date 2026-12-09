@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 20, "timestamp": 1796788346, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.139242, "o", "\r\n$ cohort_table {\"dimension\": \"year\"}\r\n"]
+[0.480844, "o", "  Per 1000 assets first ranked in each year, still ranked after N months\r\n  year     12    24    36    60\r\n  2014    600   430   356   210\r\n  2015    593   409   312   187\r\n  2016    719   474   307   228\r\n  2017    750   539   428   318\r\n"]
+[0.480933, "o", "  2018    891   760   607   368\r\n  2019    893   735   604   372\r\n  2020    800   559   399   224\r\n  2021    589   387   296   154\r\n  2022    509   321   216   100\r\n  2023    419   256   161      \r\n  2024    597   358   284      \r\n  2025    600   454            \r\n  2026    879                  \r\n"]

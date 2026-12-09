@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aktuari": {
+      "command": "python3",
+      "args": ["-m", "aktuari_mcp"],
+      "env": {
+        "PYTHONPATH": "/path/to/aktuari-mcp",
+        "CMC_API_KEY": ""
+      }
+    }
+  }
+}

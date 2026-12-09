@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 18, "timestamp": 1796788340, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.115718, "o", "\r\n$ find_asset {\"query\": \"TRUMP\", \"limit\": 3}"]
+[0.117466, "o", "\r\n"]
+[0.473979, "o", "  63 assets carry the symbol TRUMP (any letter case), snapshot 2026-12-08\r\n  id  35336  OFFICIAL TRUMP               active    solana    rank 105\r\n  id  27872  MAGA (magamemecoin.com)      active    ethereum  rank 2217\r\n  id  32835  CRAZY TRUMP                  active    bnb       rank 5411\r\n"]
+[0.583796, "o", "\r\n$ asset_odds {\"id\": 24478}\r\n"]
+[0.779081, "o", "  Pepe (PEPE): First ranked 2023-05; ranked now, 43 months later.\r\n  Of every 1,000 assets that entered in 2023, 127 were still ranked at 43 months.\r\n  Of assets ranked #1–#100 that had been ranked for 24–47 months (322 different assets), 1.0% left the ranking within the next 12 months (95% interval 0.3–2.8).\r\n"]
