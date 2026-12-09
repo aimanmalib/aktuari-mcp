@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Package metadata: `readme`, keywords and project links (homepage, repository, changelog) in `pyproject.toml`.
 - Demo video build: `demo/show.py` gains `live` and `eval` scenes, real runs recorded in `demo/scenes/*.cast`, and
   `demo/video.py` turns them into an 81 s 1920×1080 video with burned-in subtitles (text and timing in `demo/video.json`).
 

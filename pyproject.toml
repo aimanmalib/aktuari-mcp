@@ -5,3 +5,10 @@ description = "MCP server (stdio, stdlib only) for Aktuari's published CoinMarke
 requires-python = ">=3.10"
 dependencies = []
 license = { text = "MIT" }
+readme = "README.md"
+keywords = ["mcp", "model-context-protocol", "coinmarketcap", "crypto", "survival-analysis"]
+
+[project.urls]
+Homepage = "https://aktuari.sasateguh.com"
+Repository = "https://github.com/aimanmalib/aktuari-mcp"
+Changelog = "https://github.com/aimanmalib/aktuari-mcp/blob/main/CHANGELOG.md"

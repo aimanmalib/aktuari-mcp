@@ -38,6 +38,16 @@ class TestExamples(unittest.TestCase):
         self.assertEqual([srv["command"], *srv["args"]], ["python3", "-m", "aktuari_mcp"])
         self.assertEqual(srv["env"]["CMC_API_KEY"], "")
 
+    @unittest.skipIf(sys.version_info < (3, 11), "tomllib is 3.11+")
+    def test_package_metadata_points_at_the_repo_the_readmes_clone(self):
+        import tomllib
+        meta = tomllib.loads((bantu.AKAR / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+        self.assertEqual(meta["dependencies"], [])
+        repo = meta["urls"]["Repository"]
+        for readme in ("README.md", "README.ms.md"):
+            self.assertIn(f"git clone {repo}\n", (bantu.AKAR / readme).read_text(encoding="utf-8"), readme)
+        self.assertTrue((bantu.AKAR / meta["readme"]).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
