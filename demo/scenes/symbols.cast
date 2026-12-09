@@ -1,0 +1,3 @@
+{"version": 2, "width": 110, "height": 18, "timestamp": 1796789372, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.096003, "o", "\r\n$ find_asset {\"query\": \"TRUMP\", \"limit\": 3}\r\n"]
+[0.285507, "o", "  63 assets carry the symbol TRUMP (any letter case), snapshot 2026-12-08\r\n  id  35336  OFFICIAL TRUMP               active    solana    rank 105\r\n  id  27872  MAGA (magamemecoin.com)      active    ethereum  rank 2217\r\n  id  32835  CRAZY TRUMP                  active    bnb       rank 5411\r\n"]

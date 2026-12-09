@@ -1,0 +1,101 @@
+{
+  "size": [1920, 1080],
+  "fps": 30,
+  "colours": {"background": "0x12261F", "text": "0xF3EFE6", "accent": "0xE8A23A", "muted": "0x9FB8AD"},
+  "fonts": {
+    "source_dir": "/usr/share/fonts/truetype/dejavu",
+    "regular": "DejaVuSans.ttf",
+    "bold": "DejaVuSans-Bold.ttf",
+    "mono": "DejaVuSansMono.ttf",
+    "subtitle_family": "DejaVu Sans"
+  },
+  "agg": {
+    "cols": 110,
+    "rows": 18,
+    "font_size": 26,
+    "last_frame_seconds": 1,
+    "theme": "12261f,f3efe6,12261f,e86a5a,7fc99a,e8a23a,6aa5e8,c58ae8,6ad1d1,f3efe6"
+  },
+  "cast_top": 140,
+  "cast_crop": 4,
+  "label": {"size": 40, "x": 82, "y": 70},
+  "subtitle_style": "FontName={family},FontSize=12,PrimaryColour=&H00E6EFF3,OutlineColour=&H001F2612,BorderStyle=1,Outline=1,Shadow=0,MarginV=22,MarginL=40,MarginR=40",
+  "crf": 20,
+  "scenes": [
+    {
+      "id": "title",
+      "seconds": 7,
+      "card": [
+        {"text": "Aktuari MCP", "font": "bold", "size": 120, "colour": "accent", "y": 330},
+        {"text": "CoinMarketCap ranking history, as numbers, for any MCP agent", "font": "regular", "size": 48, "colour": "text", "y": 520},
+        {"text": "4 tools  ·  Python standard library only  ·  MCP over stdio", "font": "regular", "size": 36, "colour": "muted", "y": 620}
+      ],
+      "caption": ["An agent asked about a crypto asset usually guesses.\nThis server gives it the ranking history instead."]
+    },
+    {
+      "id": "symbols",
+      "label": "find_asset",
+      "cast": "demo/scenes/symbols.cast",
+      "seconds": 13,
+      "caption": [
+        "63 assets carry the symbol TRUMP. Which one is real?",
+        "find_asset lists them with CoinMarketCap ids, status, chain\nand rank today. Ranked assets first, then the rest."
+      ]
+    },
+    {
+      "id": "odds",
+      "label": "asset_odds",
+      "cast": "demo/scenes/odds.cast",
+      "seconds": 14,
+      "caption": [
+        "asset_odds: PEPE was first ranked in May 2023\nand is still ranked 43 months later.",
+        "Of 322 assets like it, 1.0% left the ranking\nwithin 12 months, with a 95% interval."
+      ]
+    },
+    {
+      "id": "cohorts",
+      "label": "cohort_table",
+      "cast": "demo/scenes/cohorts.cast",
+      "seconds": 13,
+      "caption": [
+        "cohort_table: per 1,000 assets first ranked in each year,\nhow many are still ranked after 1, 2, 3 and 5 years.",
+        "Built from every monthly CoinMarketCap\nlistings/historical ranking since May 2013."
+      ]
+    },
+    {
+      "id": "live",
+      "label": "live_check",
+      "cast": "demo/scenes/live.cast",
+      "seconds": 15,
+      "caption": [
+        "live_check calls CoinMarketCap /v2/cryptocurrency/info now\nand compares the answer with the history.",
+        "The receipt: HTTP 200, credit_count 1, and a replay command\nthat names $CMC_API_KEY, never the key itself."
+      ]
+    },
+    {
+      "id": "eval",
+      "label": "eval",
+      "cast": "demo/scenes/eval.cast",
+      "seconds": 11,
+      "caption": [
+        "Same 10 questions, 40 runs:\n20 of 20 correct with the server, 3 of 20 without it."
+      ]
+    },
+    {
+      "id": "end",
+      "seconds": 8,
+      "card": [
+        {"text": "Aktuari MCP", "font": "bold", "size": 96, "colour": "accent", "y": 270},
+        {"text": "github.com/aimanmalib/aktuari-mcp", "font": "mono", "size": 52, "colour": "text", "y": 450},
+        {"text": "aktuari.sasateguh.com", "font": "mono", "size": 44, "colour": "text", "y": 540},
+        {"text": "Data: CoinMarketCap API", "font": "regular", "size": 40, "colour": "muted", "y": 650},
+        {"text": "Built in Malaysia by Aiman Malib  ·  Sasa Teguh", "font": "regular", "size": 36, "colour": "muted", "y": 720}
+      ],
+      "caption": ["MIT licence. Clone it and add it to your MCP client in a minute."]
+    }
+  ],
+  "youtube": {
+    "title": "Aktuari MCP: CoinMarketCap ranking history as numbers for MCP agents",
+    "description": "Aktuari MCP is a small MCP server (Python standard library only, stdio) with four tools over the public, derived files of Aktuari (https://aktuari.sasateguh.com), built from every monthly CoinMarketCap listings/historical ranking since May 2013, plus one live call to CoinMarketCap /v2/cryptocurrency/info with a receipt.\n\nIn this video:\n- find_asset: 63 assets carry the symbol TRUMP; which is ranked, with CoinMarketCap ids\n- asset_odds: how long PEPE has been ranked, and how often assets like it leave the ranking\n- cohort_table: per 1,000 assets first ranked in each year, still ranked after 12, 24, 36 and 60 months\n- live_check: a live /v2/cryptocurrency/info call with HTTP status and credit_count\n- eval: the same 10 questions, 40 runs: 20 of 20 correct with the server, 3 of 20 without it\n\nCode (MIT): https://github.com/aimanmalib/aktuari-mcp\nData: CoinMarketCap API\nBuilt in Malaysia by Aiman Malib, Sasa Teguh.\n\n#BuildwithCMC"
+  }
+}

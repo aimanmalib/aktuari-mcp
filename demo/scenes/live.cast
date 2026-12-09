@@ -1,0 +1,3 @@
+{"version": 2, "width": 110, "height": 18, "timestamp": 1796789380, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.056188, "o", "\r\n$ live_check {\"id\": 35336}\r\n"]
+[0.47011, "o", "  GET https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=35336\r\n  HTTP 200 · credit_count 1 · 300 ms · 2026-12-09T04:09:40Z\r\n  symbol      CMC TRUMP            Aktuari TRUMP            same\r\n  name        CMC OFFICIAL TRUMP   Aktuari OFFICIAL TRUMP   same\r\n  date_added  CMC 2025-01-18       Aktuari 2025-01-18       same\r\n  replay: curl -sS -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \\\r\n            'https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=35336'\r\n"]

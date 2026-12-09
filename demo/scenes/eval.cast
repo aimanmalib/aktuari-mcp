@@ -1,0 +1,2 @@
+{"version": 2, "width": 110, "height": 18, "timestamp": 1796789375, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.162953, "o", "\r\n$ eval/summary.json   # 40 runs, answer key snapshot 2026-12-08 19:00 UTC\r\n  agent WITH Aktuari MCP     20 of 20 correct\r\n  same agent WITHOUT it       3 of 20 correct\r\n"]
