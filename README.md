@@ -21,6 +21,8 @@ May 2013), plus one live call to CoinMarketCap's `/v2/cryptocurrency/info`.
 
 An entry to **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 
+## For the judges: required items
+
 | Required item | Where |
 |---|---|
 | Public repo | https://github.com/aimanmalib/aktuari-mcp |

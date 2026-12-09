@@ -21,6 +21,8 @@ Python 3.10+ biasa, pustaka standard sahaja, tiada langkah pemasangan. Ia bercak
 
 Entri untuk **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 
+## Untuk juri: item wajib
+
 | Item wajib | Di mana |
 |---|---|
 | Repo awam | https://github.com/aimanmalib/aktuari-mcp |
