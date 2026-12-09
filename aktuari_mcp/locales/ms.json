@@ -6,11 +6,25 @@
       "description": "Cari aset kripto mengikut simbol, nama atau id CoinMarketCap dalam indeks Aktuari bagi setiap aset yang pernah disenaraikan CoinMarketCap. Calon disusun: simbol atau nama tepat dahulu, kemudian aset dalam ranking bulanan terkini (ranking terbaik dahulu), kemudian ikut status (active, inactive, untracked). Setiap calon membawa id CoinMarketCap, status, tarikh ditambah, rantai, ranking semasa dan kongsi aset pada ranking dan umur yang sama yang keluar dari ranking dalam 12 bulan. `ambiguous` benar bila beberapa aset berkongsi simbol.",
       "query": "Simbol (cth PEPE), nama, atau id CoinMarketCap.",
       "limit": "Bilangan calon maksimum."
+    },
+    "asset_odds": {
+      "title": "Berapa lama aset ini sudah dalam ranking, dan berapa lama aset seumpamanya bertahan?",
+      "description": "Bagi satu aset kripto (`id` CoinMarketCap, atau `query` yang menamakan tepat satu aset): berapa bulan ia memegang tempat dalam ranking bulanan CoinMarketCap, sejarah rankingnya (titik terkini, ranking terbaik), jadual hayat tahun ia mula masuk ranking (setiap 1,000 aset: berapa masih dalam ranking selepas setiap 12 bulan, dan kongsi yang keluar dalam 12 bulan berikutnya), kongsi aset pada jalur ranking dan umur ranking yang sama yang keluar dari ranking dalam 12 bulan (dengan selang 95%), dan kongsi aset dalam setiap kumpulannya (suku ditambah, tag, rantai) yang kini tidak aktif. Jika `query` sepadan beberapa aset, ia memulangkan `needs_choice` dengan calon: panggil semula dengan `id` yang dipilih. Angka datang dari fail terbitan Aktuari bagi snapshot dalam `snapshot`.",
+      "id": "Id CoinMarketCap (dari find_asset).",
+      "query": "Simbol atau nama, dipakai hanya bila ia menamakan tepat satu aset."
+    },
+    "live_check": {
+      "title": "Semak satu aset secara langsung dengan CoinMarketCap",
+      "description": "Membuat satu panggilan langsung ke /v2/cryptocurrency/info CoinMarketCap bagi `id` ini dengan kunci API dalam persekitaran pelayan, dan membandingkan simbol, nama dan tarikh ditambah CoinMarketCap dengan rekod Aktuari. Memulangkan resit: kaedah, URL, baris curl yang menamakan pemboleh ubah kunci (bukan nilainya), status HTTP, credit_count, elapsed_ms dan cap masa CoinMarketCap. Setiap panggilan memakai kredit CoinMarketCap; pelayan ini membenarkan {max} setiap larian.",
+      "id": "Id CoinMarketCap untuk disemak."
     }
   },
   "notes": {
     "find_asset_ambiguous": "{n} aset berkongsi simbol ini. Calon pertama ialah yang ranking terbaik; sahkan dengan nama atau id sebelum memetik angka.",
-    "find_asset_none": "Tiada simbol atau nama aset yang bermula dengan “{q}” dalam snapshot ini."
+    "find_asset_none": "Tiada simbol atau nama aset yang bermula dengan “{q}” dalam snapshot ini.",
+    "asset_odds": "Ranking bulanan = ranking CoinMarketCap pada hari pertama setiap bulan. Kadar kohort dan 'seumpamanya' menggambarkan kumpulan aset lepas, bukan ramalan bagi aset ini.",
+    "asset_odds_choose": "{n} aset sepadan. Pilih satu dan panggil semula dengan `id`nya.",
+    "no_history": "Indeks hayat laman menyimpan sejarah ranking bulanan hanya bagi aset yang sudah keluar dari ranking; bagi aset dalam ranking, `rank_now` datang dari indeks carian dan carta penuh ada di halaman aset (`url`)."
   },
   "errors": {
     "empty_query": "Beri simbol, nama atau id CoinMarketCap dalam `query`.",
@@ -20,6 +34,14 @@
     "unreachable": "Laman Aktuari tidak dapat dicapai. Cuba sebentar lagi.",
     "too_large": "Fail dari laman Aktuari melebihi had muat turun pelayan ini.",
     "bad_data": "Fail dari laman Aktuari tidak dalam bentuk yang dijangka.",
-    "internal": "Alat gagal tanpa dijangka; butiran dalam log pelayan."
+    "internal": "Alat gagal tanpa dijangka; butiran dalam log pelayan.",
+    "bad_id": "`id` mesti nombor bulat dari 1 ke atas.",
+    "id_or_query": "Beri `id` CoinMarketCap atau `query`.",
+    "no_match": "Tiada simbol atau nama aset yang bermula dengan “{q}” dalam snapshot ini.",
+    "unknown_id": "Id CoinMarketCap {id} tiada dalam snapshot Aktuari bertarikh {date}. Guna find_asset untuk mencarinya ikut simbol atau nama.",
+    "no_cmc_key": "Tiada kunci API CoinMarketCap: tetapkan pemboleh ubah persekitaran {env} untuk pelayan ini. Tiada panggilan dibuat.",
+    "live_limit": "Pelayan ini sudah membuat {max} panggilan langsung CoinMarketCap untuk larian ini. Mulakan semula untuk membenarkan lagi.",
+    "cmc_unreachable": "CoinMarketCap tidak dapat dicapai. Cuba lagi sebentar lagi.",
+    "cmc_http": "CoinMarketCap menjawab HTTP {code}; lihat `cmc_error` dan resit."
   }
 }

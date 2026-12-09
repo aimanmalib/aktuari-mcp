@@ -1,6 +1,7 @@
 """MCP over stdio: one JSON-RPC 2.0 message per line on stdin/stdout. stdout carries JSON-RPC only; logs go to stderr."""
 
 import json
+import os
 import sys
 import traceback
 
@@ -15,10 +16,12 @@ class Context:
     ToolError = tools.ToolError
     SumberError = SumberError
 
-    def __init__(self, cfg):
+    def __init__(self, cfg, environ=None):
         self.cfg = cfg
+        self.environ = os.environ if environ is None else environ
         self.teks = Teks(cfg["lang"])
         self.sumber = Sumber(cfg)
+        self.live_calls = 0  # live CMC calls made by this process (cmc.max_live_calls)
         self._pages = {}
 
     def _page(self, page, cls):
@@ -37,9 +40,9 @@ class Context:
 
 
 class Server:
-    def __init__(self, cfg):
+    def __init__(self, cfg, environ=None):
         self.cfg = cfg
-        self.ctx = Context(cfg)
+        self.ctx = Context(cfg, environ)
 
     def handle(self, msg):
         """One request or notification → a response dict, or None for notifications."""
@@ -80,7 +83,8 @@ class Server:
             return _error(mid, -32602, "arguments must be an object")
         t = self.ctx.teks
         try:
-            return _ok(mid, tools.result(mod.run(args, self.ctx)))
+            data = mod.run(args, self.ctx)
+            return _ok(mid, tools.result(data, isinstance(data, dict) and data.get("error") is not None))
         except tools.ToolError as e:
             return _ok(mid, tools.result({"error": e.key, "message": t.get("errors." + e.key, **e.values)}, True))
         except SumberError as e:

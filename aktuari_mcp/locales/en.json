@@ -6,11 +6,25 @@
       "description": "Look up a crypto asset by symbol, name or CoinMarketCap id in Aktuari's index of every asset CoinMarketCap has listed. Returns candidates ordered: exact symbol or name first, then assets in the latest monthly ranking (best rank first), then by status (active, inactive, untracked). Each candidate has its CoinMarketCap id, status, date added, chain, current rank and the share of assets at its rank and age that left the ranking within 12 months. `ambiguous` is true when several assets share the symbol.",
       "query": "Symbol (e.g. PEPE), name, or CoinMarketCap id.",
       "limit": "Most candidates to return."
+    },
+    "asset_odds": {
+      "title": "How long has this asset been ranked, and how long do assets like it last?",
+      "description": "For one crypto asset (CoinMarketCap `id`, or a `query` that names exactly one asset): how many months it has held a place in CoinMarketCap's monthly ranking, its rank history (latest points, best rank), the life table of the year it was first ranked (per 1,000 assets: how many were still ranked after each 12 months, and the share that left in the next 12), the share of assets at its rank band and ranked age that left the ranking within 12 months (with a 95% interval), and the share of assets in each of its groups (quarter added, tag, chain) that are now inactive. If `query` matches several assets it returns `needs_choice` with candidates: call again with the chosen `id`. Numbers come from Aktuari's published files for the snapshot named in `snapshot`.",
+      "id": "CoinMarketCap id (from find_asset).",
+      "query": "Symbol or name, used only when it names exactly one asset."
+    },
+    "live_check": {
+      "title": "Check one asset live against CoinMarketCap",
+      "description": "Makes one live call to CoinMarketCap's /v2/cryptocurrency/info for this CoinMarketCap `id` with the API key in the server's environment, and compares CoinMarketCap's symbol, name and date added with Aktuari's record. Returns a receipt: method, URL, a curl line that names the key variable (never its value), HTTP status, credit_count, elapsed_ms and CoinMarketCap's timestamp. Each call costs CoinMarketCap credits; this server allows {max} per run.",
+      "id": "CoinMarketCap id to check."
     }
   },
   "notes": {
     "find_asset_ambiguous": "{n} assets share this symbol. The first candidate is the best ranked; confirm with the name or id before quoting numbers.",
-    "find_asset_none": "No asset's symbol or name starts with “{q}” in this snapshot."
+    "find_asset_none": "No asset's symbol or name starts with “{q}” in this snapshot.",
+    "asset_odds": "Monthly ranking = the CoinMarketCap ranking on the first day of each month. Cohort and 'like this' rates describe groups of past assets, not a forecast for this one.",
+    "asset_odds_choose": "{n} assets match. Pick one and call again with its `id`.",
+    "no_history": "The site's life index holds a month-by-month rank history only for assets no longer in the ranking; for ranked assets `rank_now` comes from the search index and the full chart is on the asset's page (`url`)."
   },
   "errors": {
     "empty_query": "Give a symbol, name or CoinMarketCap id in `query`.",
@@ -20,6 +34,14 @@
     "unreachable": "The Aktuari site could not be reached. Try again shortly.",
     "too_large": "A file from the Aktuari site is larger than this server's download limit.",
     "bad_data": "A file from the Aktuari site is not in the expected shape.",
-    "internal": "The tool failed unexpectedly; details are in the server log."
+    "internal": "The tool failed unexpectedly; details are in the server log.",
+    "bad_id": "`id` must be a whole number from 1 up.",
+    "id_or_query": "Give a CoinMarketCap `id` or a `query`.",
+    "no_match": "No asset's symbol or name starts with “{q}” in this snapshot.",
+    "unknown_id": "CoinMarketCap id {id} is not in Aktuari's snapshot of {date}. Use find_asset to look it up by symbol or name.",
+    "no_cmc_key": "No CoinMarketCap API key: set the environment variable {env} for this server. No call was made.",
+    "live_limit": "This server has already made its {max} live CoinMarketCap calls for this run. Restart it to allow more.",
+    "cmc_unreachable": "CoinMarketCap could not be reached. Try again shortly.",
+    "cmc_http": "CoinMarketCap answered HTTP {code}; see `cmc_error` and the receipt."
   }
 }

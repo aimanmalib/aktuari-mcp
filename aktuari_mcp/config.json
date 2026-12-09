@@ -13,7 +13,8 @@
     "base": "https://aktuari.sasateguh.com",
     "search_page": "/cari/",
     "asset_page": "/aset/",
-    "public_asset_url": "/aset/?id={id}"
+    "public_asset_url": "/aset/?id={id}",
+    "shares_csv": "/data/shares.csv"
   },
   "cache": {
     "dir": "~/.cache/aktuari-mcp",
@@ -39,12 +40,25 @@
     "info_endpoint": "/v2/cryptocurrency/info",
     "key_env": "CMC_API_KEY",
     "key_header": "X-CMC_PRO_API_KEY",
-    "max_live_calls": 5
+    "max_live_calls": 5,
+    "timeout_seconds": 20,
+    "compare_fields": [
+      "symbol",
+      "name",
+      "date_added"
+    ]
   },
   "env": {
     "base": "AKTUARI_MCP_BASE",
     "cache": "AKTUARI_MCP_CACHE",
-    "lang": "AKTUARI_MCP_LANG"
+    "lang": "AKTUARI_MCP_LANG",
+    "cmc_base": "AKTUARI_MCP_CMC_BASE"
   },
-  "default_lang": "en"
+  "default_lang": "en",
+  "asset_odds": {
+    "history_points": 24,
+    "max_choices": 5,
+    "cohort_step_months": 12,
+    "exit_window_months": 12
+  }
 }

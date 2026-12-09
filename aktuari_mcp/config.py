@@ -14,6 +14,8 @@ def load(environ=None):
     names = cfg["env"]
     if env.get(names["base"]):
         cfg["site"]["base"] = env[names["base"]].rstrip("/")
+    if env.get(names["cmc_base"]):
+        cfg["cmc"]["base"] = env[names["cmc_base"]].rstrip("/")
     cache = env.get(names["cache"]) or cfg["cache"]["dir"]
     cfg["cache"]["dir"] = os.path.expanduser(cache)
     lang = (env.get(names["lang"]) or cfg["default_lang"]).lower()

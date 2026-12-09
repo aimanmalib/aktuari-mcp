@@ -3,6 +3,6 @@ __pycache__/
 .env
 .env.*
 state/
-data/
+/data/
 .venv/
 eval/keluaran/

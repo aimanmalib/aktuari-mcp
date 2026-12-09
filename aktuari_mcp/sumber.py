@@ -4,7 +4,9 @@ The base URL may be https://… (the live site) or file://… (a recorded copy, 
 site's own pages (the JSON in <script class="search-data"> / "client-data"), never hard-coded here.
 """
 
+import csv
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -98,6 +100,13 @@ class Sumber:
         try:
             return json.loads(self.fetch(path).decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as e:
+            raise SumberError("bad_data", f"{path}: {e}") from None
+
+    def csv(self, path):
+        """Rows of a published CSV file as dicts (header names as keys, values as strings)."""
+        try:
+            return list(csv.DictReader(io.StringIO(self.fetch(path).decode("utf-8"))))
+        except (UnicodeDecodeError, csv.Error) as e:
             raise SumberError("bad_data", f"{path}: {e}") from None
 
     def page_data(self, page, cls):

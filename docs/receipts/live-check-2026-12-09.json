@@ -1,0 +1,54 @@
+{
+ "id": 1,
+ "ok": true,
+ "cmc": {
+  "id": 1,
+  "symbol": "BTC",
+  "name": "Bitcoin",
+  "slug": "bitcoin",
+  "category": "coin",
+  "date_added": "2010-07-13",
+  "platform": {
+   "name": "Bitcoin",
+   "slug": "bitcoin",
+   "token_address": null
+  }
+ },
+ "aktuari": {
+  "symbol": "BTC",
+  "name": "Bitcoin",
+  "status": "active",
+  "date_added": "2010-07-13",
+  "url": "https://aktuari.sasateguh.com/aset/?id=1"
+ },
+ "compare": {
+  "symbol": {
+   "cmc": "BTC",
+   "aktuari": "BTC",
+   "same": true
+  },
+  "name": {
+   "cmc": "Bitcoin",
+   "aktuari": "Bitcoin",
+   "same": true
+  },
+  "date_added": {
+   "cmc": "2010-07-13",
+   "aktuari": "2010-07-13",
+   "same": true
+  }
+ },
+ "cmc_error": null,
+ "receipt": {
+  "method": "GET",
+  "url": "https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=1",
+  "curl": "curl -sS -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" 'https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=1'",
+  "http_status": 200,
+  "credit_count": 1,
+  "elapsed_ms": 572,
+  "timestamp": "2026-12-09T03:06:10.379Z",
+  "checked_at": "2026-12-09T03:06:10Z"
+ },
+ "live_calls_left": 4,
+ "isError": false
+}

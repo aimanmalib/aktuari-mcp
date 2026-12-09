@@ -26,7 +26,8 @@ def server(**extra):
     from aktuari_mcp import config
     from aktuari_mcp.stdio import Server
 
-    return Server(config.load(env(**extra)))
+    e = env(**extra)
+    return Server(config.load(e), environ=e)
 
 
 def call(srv, name, args, mid=1):

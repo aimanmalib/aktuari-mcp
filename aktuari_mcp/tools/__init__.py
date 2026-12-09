@@ -2,9 +2,9 @@
 
 import json
 
-from . import find_asset
+from . import asset_odds, find_asset, live_check
 
-MODULES = [find_asset]
+MODULES = [find_asset, asset_odds, live_check]
 BY_NAME = {m.NAME: m for m in MODULES}
 
 
