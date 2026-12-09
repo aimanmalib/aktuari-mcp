@@ -1,12 +1,17 @@
 """Terminal demo: real tool calls through examples/ask.py, printed as short lines (used for the README images and video).
 
-Usage: python3 demo/show.py symbols|odds|cohorts|live|eval
-("live" makes one real CoinMarketCap call and needs CMC_API_KEY in the environment; the key is never printed.)
+Usage: python3 demo/show.py symbols|odds|cohorts|live|eval|agent
+("live" makes one real CoinMarketCap call and needs CMC_API_KEY in the environment; the key is never printed.
+"agent" replays two recorded eval runs named in demo/video.json; it makes no call at all.)
 """
 import json
+import re
 import sys
 import textwrap
+import time
 from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "examples"))
 import ask  # noqa: E402
@@ -61,6 +66,57 @@ def live():
     print(f"  replay: {head} \\\n            {url}")
 
 
+def agent_runs(cfg_path=REPO / "demo" / "video.json"):
+    """The agent scene's settings: the two run files (without / with the server) and the pauses, from video.json."""
+    scene = next(s for s in json.loads(Path(cfg_path).read_text())["scenes"] if s["id"] == "agent")
+    runs = {arm: json.loads((REPO / path).read_text()) for arm, path in scene["runs"].items()}
+    return runs, scene.get("pauses", {})
+
+
+def answer_line(run):
+    return re.findall(r"^ANSWER: *(\S+)", run["answer"], re.M)[-1]
+
+
+def agent_panel(run, width):
+    """Lines for one column: the tool calls the agent made, one sentence of its reply, then its ANSWER line.
+    The stored tool output is cut short in the run file, so the count is read from its text, not parsed as JSON."""
+    lines = []
+    for c in run["tool_calls"]:
+        lines.append(f"> {c['name'].split('__')[-1]} {json.dumps(c['input'])}")
+        lines += [f"  {k}: {v}" for k, v in re.findall(r'"(same_symbol_count)":(\d+)', c["text"])[:1]]
+    if not run["tool_calls"]:
+        lines.append("> no tools: it answers from memory")
+    said = [x for x in re.split(r"(?<=[.!?])\s+", run["answer"]) if "estimate" in x or "**" in x]
+    for x in said[:1]:
+        x = x.replace("**", "").split(" (source:")[0].strip().rstrip(".")
+        lines += textwrap.wrap(f'"{x}."', width)
+    return lines
+
+
+def agent(cfg_path=REPO / "demo" / "video.json", pause=True):
+    runs, pauses = agent_runs(cfg_path)
+    wait = (lambda k: time.sleep(pauses.get(k, 0))) if pause else (lambda k: None)
+    off, on = runs["without"], runs["with"]
+    q = json.loads((REPO / "eval" / "questions.json").read_text())
+    text = next(x["text"] for x in q["questions"] if x["id"] == off["question"])
+    eval_line()
+    wait("question")
+    print(f"$ eval/runs/{off['id']}.json  eval/runs/{on['id']}.json")
+    say(f"{off['question']} ({off['model']}): {text}")
+    wait("question")
+    w = 52
+    print(f"\n  {'WITHOUT the server':<{w}}  WITH Aktuari MCP")
+    left, right = agent_panel(off, w), agent_panel(on, w)
+    n = max(len(left), len(right))
+    left, right = ([*x, *[""] * (n - len(x)), "", f"ANSWER: {answer_line(r)}"] for x, r in ((left, off), (right, on)))
+    for i in range(max(len(left), len(right))):
+        a = left[i] if i < len(left) else ""
+        b = right[i] if i < len(right) else ""
+        print(f"  {a:<{w}}  {b}")
+        wait("line")
+    print(f"\n  answer key: {off['truth']} (snapshot {off['snapshot']})")
+
+
 def eval_line():
     s = json.loads((Path(__file__).resolve().parent.parent / "eval" / "summary.json").read_text())
     print(f"\n$ eval/summary.json   # {s['runs_with'] + s['runs_without']} runs, answer key snapshot {s['snapshot'][0]}")
@@ -69,4 +125,4 @@ def eval_line():
 
 
 if __name__ == "__main__":
-    {"symbols": symbols, "odds": odds, "cohorts": cohorts, "live": live, "eval": eval_line}[sys.argv[1] if len(sys.argv) > 1 else "symbols"]()
+    {"symbols": symbols, "odds": odds, "cohorts": cohorts, "live": live, "eval": eval_line, "agent": agent}[sys.argv[1] if len(sys.argv) > 1 else "symbols"]()

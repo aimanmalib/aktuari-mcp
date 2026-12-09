@@ -1,0 +1,64 @@
+{
+ "_nota": "Narration for demo video v2: the 12 lines of the judges' storyboard, one per entry. sari = caption (as written), baca = text spoken where numbers or symbols need spelling out. demo/video.py turns this into the voice script and the subtitles; scenes in demo/video.json name their lines.",
+ "baris": [
+  {
+   "id": "n01",
+   "sari": "Ask an agent about a crypto asset and it usually guesses. Aktuari MCP gives it CoinMarketCap's ranking history instead.",
+   "baca": "Ask an agent, about a crypto asset, and it usually guesses. Aktuari M C P gives it CoinMarketCap's ranking history instead."
+  },
+  {
+   "id": "n02",
+   "sari": "Sixty-three assets carry the symbol TRUMP. Which one is real?",
+   "baca": "Sixty-three assets carry the symbol Trump. Which one is real?"
+  },
+  {
+   "id": "n03",
+   "sari": "The find asset tool lists them with their CoinMarketCap ids, status, chain and rank today. Ranked assets come first.",
+   "baca": "The find asset tool lists them with their CoinMarketCap I Ds, status, chain and rank today. Ranked assets come first."
+  },
+  {
+   "id": "n04",
+   "sari": "Asset odds. Pepe was first ranked in May 2023 and is still ranked 43 months later.",
+   "baca": "Asset odds... Pepe was first ranked in May twenty twenty-three, and is still ranked forty-three months later."
+  },
+  {
+   "id": "n05",
+   "sari": "Of 322 assets like it, 1.0 percent left the ranking within 12 months.",
+   "baca": "Of three hundred and twenty-two assets like it, one point zero percent left the ranking within twelve months."
+  },
+  {
+   "id": "n06",
+   "sari": "Cohort table. Per 1,000 assets first ranked in each year, how many are still ranked after one, two, three and five years.",
+   "baca": "Cohort table. Per thousand assets first ranked in each year, how many are still ranked after one, two, three and five years."
+  },
+  {
+   "id": "n07",
+   "sari": "All of it is counted from every monthly CoinMarketCap ranking since May 2013.",
+   "baca": "All of it is counted from every monthly CoinMarketCap ranking since May twenty thirteen."
+  },
+  {
+   "id": "n08",
+   "sari": "Live check calls CoinMarketCap now and compares the answer with the history."
+  },
+  {
+   "id": "n09",
+   "sari": "The receipt shows HTTP 200, one credit, and a replay command that names the key variable, never the key.",
+   "baca": "The receipt shows H T T P two hundred, one credit, and a replay command that names the key variable, never the key."
+  },
+  {
+   "id": "n10",
+   "sari": "I asked two models the same ten questions. With the server, 20 of 20 answers were right. Without it, 3 of 20.",
+   "baca": "I asked two models the same ten questions. With the server, twenty of twenty answers were right. Without it, three of twenty."
+  },
+  {
+   "id": "n11",
+   "sari": "One of them guessed 8 TRUMP tokens. There are 63.",
+   "baca": "One of them guessed eight Trump tokens. There are sixty-three."
+  },
+  {
+   "id": "n12",
+   "sari": "MIT licence. Clone it and add it to your MCP client in a minute.",
+   "baca": "M I T licence. Clone it and add it to your M C P client in a minute."
+  }
+ ]
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Demo video v2 (92 s, with narration): `demo/narration.json` holds the twelve narration lines; `demo/video.py stage DIR
+  --voice VOICE_DIR` places each recorded line at its scene, mixes and normalises the sound to −16 LUFS, and times the
+  subtitles to the voice; `publish` records length, sha256, loudness and the YouTube text. Terminal text is 28 px.
+- New `agent` scene (`demo/show.py agent`): replays two recorded runs from `eval/runs` on the same question, without the
+  server (answer 8) and with it (`find_asset`, answer 63). The run files are named in `demo/video.json`; nothing is re-run.
+
 ## 0.1.1 — 2026-12-09
 
 - README (English and Bahasa Melayu): "Where the API got in the way" notes, a table of the hackathon's required items with
