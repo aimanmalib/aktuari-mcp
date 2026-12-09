@@ -1,0 +1,25 @@
+{
+  "instructions": "Aktuari MCP answers 'how long do crypto assets like this one usually stay in CoinMarketCap's ranking?' with numbers published by https://aktuari.sasateguh.com. Start with find_asset to turn a symbol or name into a CoinMarketCap id: many tokens share a symbol, so check `ambiguous` and pick by rank and status. Every answer names its snapshot date and source URLs; quote them.",
+  "tools": {
+    "find_asset": {
+      "title": "Find a crypto asset",
+      "description": "Look up a crypto asset by symbol, name or CoinMarketCap id in Aktuari's index of every asset CoinMarketCap has listed. Returns candidates ordered: exact symbol or name first, then assets in the latest monthly ranking (best rank first), then by status (active, inactive, untracked). Each candidate has its CoinMarketCap id, status, date added, chain, current rank and the share of assets at its rank and age that left the ranking within 12 months. `ambiguous` is true when several assets share the symbol.",
+      "query": "Symbol (e.g. PEPE), name, or CoinMarketCap id.",
+      "limit": "Most candidates to return."
+    }
+  },
+  "notes": {
+    "find_asset_ambiguous": "{n} assets share this symbol. The first candidate is the best ranked; confirm with the name or id before quoting numbers.",
+    "find_asset_none": "No asset's symbol or name starts with “{q}” in this snapshot."
+  },
+  "errors": {
+    "empty_query": "Give a symbol, name or CoinMarketCap id in `query`.",
+    "query_too_long": "`query` is longer than {max} characters.",
+    "bad_limit": "`limit` must be a whole number from 1 to {max}.",
+    "not_found": "The Aktuari site has no such file.",
+    "unreachable": "The Aktuari site could not be reached. Try again shortly.",
+    "too_large": "A file from the Aktuari site is larger than this server's download limit.",
+    "bad_data": "A file from the Aktuari site is not in the expected shape.",
+    "internal": "The tool failed unexpectedly; details are in the server log."
+  }
+}

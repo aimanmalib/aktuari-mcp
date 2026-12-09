@@ -1,0 +1,25 @@
+{
+  "instructions": "Aktuari MCP menjawab 'berapa lama aset kripto seperti ini biasanya kekal dalam ranking CoinMarketCap?' dengan angka yang diterbitkan https://aktuari.sasateguh.com. Mula dengan find_asset untuk menukar simbol atau nama kepada id CoinMarketCap: banyak token berkongsi simbol, jadi semak `ambiguous` dan pilih ikut ranking dan status. Setiap jawapan menyebut tarikh snapshot dan URL sumber; petik keduanya.",
+  "tools": {
+    "find_asset": {
+      "title": "Cari aset kripto",
+      "description": "Cari aset kripto mengikut simbol, nama atau id CoinMarketCap dalam indeks Aktuari bagi setiap aset yang pernah disenaraikan CoinMarketCap. Calon disusun: simbol atau nama tepat dahulu, kemudian aset dalam ranking bulanan terkini (ranking terbaik dahulu), kemudian ikut status (active, inactive, untracked). Setiap calon membawa id CoinMarketCap, status, tarikh ditambah, rantai, ranking semasa dan kongsi aset pada ranking dan umur yang sama yang keluar dari ranking dalam 12 bulan. `ambiguous` benar bila beberapa aset berkongsi simbol.",
+      "query": "Simbol (cth PEPE), nama, atau id CoinMarketCap.",
+      "limit": "Bilangan calon maksimum."
+    }
+  },
+  "notes": {
+    "find_asset_ambiguous": "{n} aset berkongsi simbol ini. Calon pertama ialah yang ranking terbaik; sahkan dengan nama atau id sebelum memetik angka.",
+    "find_asset_none": "Tiada simbol atau nama aset yang bermula dengan “{q}” dalam snapshot ini."
+  },
+  "errors": {
+    "empty_query": "Beri simbol, nama atau id CoinMarketCap dalam `query`.",
+    "query_too_long": "`query` melebihi {max} aksara.",
+    "bad_limit": "`limit` mesti nombor bulat dari 1 hingga {max}.",
+    "not_found": "Laman Aktuari tiada fail itu.",
+    "unreachable": "Laman Aktuari tidak dapat dicapai. Cuba sebentar lagi.",
+    "too_large": "Fail dari laman Aktuari melebihi had muat turun pelayan ini.",
+    "bad_data": "Fail dari laman Aktuari tidak dalam bentuk yang dijangka.",
+    "internal": "Alat gagal tanpa dijangka; butiran dalam log pelayan."
+  }
+}

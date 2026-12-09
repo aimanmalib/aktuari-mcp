@@ -1,0 +1,50 @@
+{
+  "server": {
+    "name": "aktuari-mcp",
+    "title": "Aktuari MCP"
+  },
+  "protocol_versions": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "site": {
+    "base": "https://aktuari.sasateguh.com",
+    "search_page": "/cari/",
+    "asset_page": "/aset/",
+    "public_asset_url": "/aset/?id={id}"
+  },
+  "cache": {
+    "dir": "~/.cache/aktuari-mcp",
+    "ttl_seconds": 21600
+  },
+  "http": {
+    "timeout_seconds": 20,
+    "max_bytes": 5000000,
+    "user_agent": "aktuari-mcp/0.1 (+https://github.com/aimanmalib/aktuari-mcp)"
+  },
+  "find_asset": {
+    "default_limit": 10,
+    "max_limit": 50,
+    "max_query_length": 64,
+    "status_order": [
+      "active",
+      "inactive",
+      "untracked"
+    ]
+  },
+  "cmc": {
+    "base": "https://pro-api.coinmarketcap.com",
+    "info_endpoint": "/v2/cryptocurrency/info",
+    "key_env": "CMC_API_KEY",
+    "key_header": "X-CMC_PRO_API_KEY",
+    "max_live_calls": 5
+  },
+  "env": {
+    "base": "AKTUARI_MCP_BASE",
+    "cache": "AKTUARI_MCP_CACHE",
+    "lang": "AKTUARI_MCP_LANG"
+  },
+  "default_lang": "en"
+}
