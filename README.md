@@ -30,7 +30,6 @@ An entry to **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 | Live endpoint / site | https://aktuari.sasateguh.com (the derived files this server reads) and CoinMarketCap `/v2/cryptocurrency/info` through `live_check` |
 | Evidence of real calls | [`docs/receipts/`](docs/receipts/) (live `live_check` receipt) and [`eval/summary.json`](eval/summary.json) (40 agent runs, each a file in [`eval/runs/`](eval/runs/)) |
 | Note on the API | [Where the API got in the way](#where-the-api-got-in-the-way) |
-| Track | AI Agents and Automation |
 
 ## Results: the same 10 questions, with and without the server
 
@@ -143,7 +142,7 @@ The receipt it printed on 9 December 2026 (from [docs/receipts/live-check-2026-1
 - **No endpoint says how long an asset stayed ranked.** The answer exists only across 164 monthly `listings/historical` rankings (243 calls, 7,445 credits, Startup plan). An agent cannot spend that on one question. So this server reads the site's derived files and makes one live call.
 - **The keyless API refuses after a few calls.** 4 of 9 keyless calls spaced 30 seconds apart came back HTTP 429 with error code 1022, so `live_check` needs your own key.
 
-Each point can be reproduced with the `curl` commands in Aktuari's [`FEEDBACK.md`](https://github.com/aimanmalib/aktuari/blob/main/FEEDBACK.md).
+Each point can be reproduced with the `curl` commands in [aktuari/FEEDBACK.md](https://github.com/aimanmalib/aktuari/blob/main/FEEDBACK.md).
 
 ## Tests
 

@@ -30,7 +30,6 @@ Entri untuk **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 | Endpoint / laman langsung | https://aktuari.sasateguh.com (fail terbitan yang dibaca pelayan ini) dan `/v2/cryptocurrency/info` CoinMarketCap melalui `live_check` |
 | Bukti panggilan sebenar | [`docs/receipts/`](docs/receipts/) (resit `live_check` hidup) dan [`eval/summary.json`](eval/summary.json) (40 larian ejen, setiap satu fail dalam [`eval/runs/`](eval/runs/)) |
 | Nota tentang API | [Di mana API menghalang](#di-mana-api-menghalang) |
-| Trek | AI Agents and Automation |
 
 ## Hasil: 10 soalan yang sama, dengan dan tanpa pelayan
 
@@ -145,7 +144,7 @@ Resit yang dicetaknya pada 9 Disember 2026 (daripada [docs/receipts/live-check-2
 - **Tiada endpoint yang menyatakan berapa lama aset kekal dalam ranking.** Jawapannya hanya wujud merentas 164 ranking bulanan `listings/historical` (243 panggilan, 7,445 kredit, pelan Startup). Ejen tidak mampu membelanjakan sebanyak itu untuk satu soalan. Jadi pelayan ini membaca fail terbitan laman dan membuat satu panggilan hidup.
 - **API tanpa kunci menolak selepas beberapa panggilan.** 4 daripada 9 panggilan tanpa kunci yang dijarakkan 30 saat dijawab HTTP 429 dengan kod ralat 1022, jadi `live_check` memerlukan kunci anda sendiri.
 
-Setiap perkara boleh diulang dengan arahan `curl` dalam [`FEEDBACK.md`](https://github.com/aimanmalib/aktuari/blob/main/FEEDBACK.md) Aktuari.
+Setiap perkara boleh diulang dengan arahan `curl` dalam [aktuari/FEEDBACK.md](https://github.com/aimanmalib/aktuari/blob/main/FEEDBACK.md).
 
 ## Ujian
 
