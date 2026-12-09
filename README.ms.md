@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"> <a href="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml/badge.svg" alt="CI: ujian"></a></p>
 
 <p align="center"><b>Give an agent CoinMarketCap's ranking history as numbers.</b> · <i>Sejarah ranking CoinMarketCap untuk ejen, dalam angka.</i><br>
-<a href="https://youtu.be/bn5usMZzWgo">▶ video demo, 81 s</a> · <a href="#cuba-dalam-60-saat">Cuba</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Laman langsung</a> · <a href="README.md">English</a><br>
+<a href="https://youtu.be/C0UmMauXmh4">▶ video demo, 92 s</a> · <a href="#cuba-dalam-60-saat">Cuba</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Laman langsung</a> · <a href="README.md">English</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Dengan pelayan ini, ejen menjawab betul 20 daripada 20 soalan berangka; tanpanya, 3 daripada 20.
@@ -26,7 +26,7 @@ Entri untuk **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 | Item wajib | Di mana |
 |---|---|
 | Repo awam | https://github.com/aimanmalib/aktuari-mcp |
-| Video demo | [▶ https://youtu.be/bn5usMZzWgo](https://youtu.be/bn5usMZzWgo) (81 s, Inggeris) |
+| Video demo | [▶ https://youtu.be/C0UmMauXmh4](https://youtu.be/C0UmMauXmh4) (92 s, bersuara, Inggeris; versi pertama: [81 s](https://youtu.be/bn5usMZzWgo)) |
 | Pos di X | https://x.com/aimanmalib_/status/2130575198323974452 |
 | Entri DoraHacks | https://dorahacks.io/buidl/53813 |
 | Endpoint / laman langsung | https://aktuari.sasateguh.com (fail terbitan yang dibaca pelayan ini) dan `/v2/cryptocurrency/info` CoinMarketCap melalui `live_check` |

@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"> <a href="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml/badge.svg" alt="CI: tests"></a></p>
 
 <p align="center"><b>Give an agent CoinMarketCap's ranking history as numbers.</b> · <i>Sejarah ranking CoinMarketCap untuk ejen, dalam angka.</i><br>
-<a href="https://youtu.be/bn5usMZzWgo">▶ demo video, 81 s</a> · <a href="#try-it-in-60-seconds">Try it</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Live site</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/C0UmMauXmh4">▶ demo video, 92 s</a> · <a href="#try-it-in-60-seconds">Try it</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Live site</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 With the server, agents answered 20 of 20 numeric questions right; without it, 3 of 20.
@@ -26,7 +26,7 @@ An entry to **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 | Required item | Where |
 |---|---|
 | Public repo | https://github.com/aimanmalib/aktuari-mcp |
-| Demo video | [▶ https://youtu.be/bn5usMZzWgo](https://youtu.be/bn5usMZzWgo) (81 s) |
+| Demo video | [▶ https://youtu.be/C0UmMauXmh4](https://youtu.be/C0UmMauXmh4) (92 s, narrated; first cut: [81 s](https://youtu.be/bn5usMZzWgo)) |
 | Post on X | https://x.com/aimanmalib_/status/2130575198323974452 |
 | DoraHacks entry | https://dorahacks.io/buidl/53813 |
 | Live endpoint / site | https://aktuari.sasateguh.com (the derived files this server reads) and CoinMarketCap `/v2/cryptocurrency/info` through `live_check` |

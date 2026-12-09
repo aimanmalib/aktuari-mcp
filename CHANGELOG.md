@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 — 2026-12-09
 
+- README (English and Bahasa Melayu): the demo video link points to the narrated 92 s video
+  (https://youtu.be/C0UmMauXmh4); the first 81 s cut stays linked in the required-items table.
 - Demo video v2 (92 s, with narration): `demo/narration.json` holds the twelve narration lines; `demo/video.py stage DIR
   --voice VOICE_DIR` places each recorded line at its scene, mixes and normalises the sound to −16 LUFS, and times the
   subtitles to the voice; `publish` records length, sha256, loudness and the YouTube text. Terminal text is 28 px.

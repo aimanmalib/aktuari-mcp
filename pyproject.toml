@@ -1,6 +1,6 @@
 [project]
 name = "aktuari-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "MCP server (stdio, stdlib only) for Aktuari's published CoinMarketCap life tables"
 requires-python = ">=3.10"
 dependencies = []
