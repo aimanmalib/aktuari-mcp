@@ -69,6 +69,15 @@ class KeyAgreesWithTools(unittest.TestCase):
         self.assertEqual(truth.k_best_ranked_id(self.site, "PEPE"), out["candidates"][0]["id"])
         self.assertEqual(truth.k_same_symbol_count(self.site, "PEPE"), out["same_symbol_count"])
 
+    def test_count_questions_say_the_key_ignores_letter_case(self):
+        # the key and find_asset both match symbols case-insensitively, so the question text must say so
+        qs = json.loads((bantu.AKAR / "eval" / "questions.json").read_text())["questions"]
+        counts = [q for q in qs if q["truth"]["kind"] == "same_symbol_count"]
+        self.assertTrue(counts)
+        for q in counts:
+            self.assertIn("any letter case", q["text"], q["id"])
+            self.assertNotIn("exactly", q["text"], q["id"])
+
     def test_months_ranked(self):
         out = self.tool("asset_odds", {"id": 24478})
         self.assertEqual(truth.k_months_ranked(self.site, 24478), out["ranking"]["months_ranked"])

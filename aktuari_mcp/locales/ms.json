@@ -26,7 +26,7 @@
     }
   },
   "notes": {
-    "find_asset_ambiguous": "{n} aset berkongsi simbol ini. Calon pertama ialah yang ranking terbaik; sahkan dengan nama atau id sebelum memetik angka.",
+    "find_asset_ambiguous": "{n} aset berkongsi simbol ini (huruf besar atau kecil). Calon pertama ialah yang ranking terbaik; sahkan dengan nama atau id sebelum memetik angka.",
     "find_asset_none": "Tiada simbol atau nama aset yang bermula dengan “{q}” dalam snapshot ini.",
     "asset_odds": "Ranking bulanan = ranking CoinMarketCap pada hari pertama setiap bulan. Kadar kohort dan 'seumpamanya' menggambarkan kumpulan aset lepas, bukan ramalan bagi aset ini.",
     "asset_odds_choose": "{n} aset sepadan. Pilih satu dan panggil semula dengan `id`nya.",

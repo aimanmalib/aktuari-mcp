@@ -1,8 +1,8 @@
 # Eval: the same questions with and without Aktuari MCP
 
-Can an agent answer numeric questions about CoinMarketCap's ranking history — which of 63 `TRUMP` tokens is the ranked
-one, how long an asset stayed ranked, how many of every 1,000 assets from a year survive — with this server, and
-without it? This page counts it. Every run, including any that failed, is a JSON file in [`eval/runs/`](../eval/runs/);
+Can an agent answer numeric questions about CoinMarketCap's ranking history — which of 63 `TRUMP` tokens (any letter
+case) is the ranked one, how long an asset stayed ranked, how many of every 1,000 assets from a year survive — with
+this server, and without it? This page counts it. Every run, including any that failed, is a JSON file in [`eval/runs/`](../eval/runs/);
 the totals are in [`eval/summary.json`](../eval/summary.json).
 
 ## Result
@@ -35,9 +35,10 @@ the totals are in [`eval/summary.json`](../eval/summary.json).
 What the runs show (read from the run files on 9 December 2026):
 
 - Without the tool, both models knew the official `TRUMP` id (q01), a well-known token. They missed every question
-  that needs the ranking history: symbol counts (guesses of 5 and 12 against 63 and 33), survival per 1,000, inactive
-  shares (guesses of 28 % and 40 % against 10.61 % and 3.4 %). One control answer to q05 (44 against 43) falls inside the
-  one-month tolerance; one control reply (q03, Sonnet) gave no `ANSWER:` line.
+  that needs the ranking history: symbol counts (guesses of 8, 15 and 70 against 63 and 33), survival per 1,000,
+  inactive shares (guesses of 28 % and 40 % against 10.61 % and 3.4 %). One control answer to q05 (44 against 43) falls
+  inside the one-month tolerance; two control replies (q02 and q03, Sonnet) gave no `ANSWER:` line — the q02 one wrote
+  out tool calls as plain text, though that arm has no tools.
 - With the tool, every run called it before answering, and the 20 answers match the key. No run needed `live_check`.
 
 ## Method
@@ -79,18 +80,18 @@ Rerun with `python3 eval/truth.py && python3 eval/run.py` (a signed-in Claude Co
 | q01-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 35336 | 35336 | yes | ok |
 | q01-sonnet-5-5-with-tool-1 | `claude-sonnet-5-5` | with tool | find_asset | 35336 | 35336 | yes | ok |
 | q01-sonnet-5-5-without-tool-1 | `claude-sonnet-5-5` | without tool | - | 35336 | 35336 | yes | ok |
-| q02-haiku-5-5-with-tool-1 | `claude-haiku-5-5` | with tool | asset_odds, find_asset | 63 | 63 | yes | ok |
-| q02-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 5 | 63 | no | ok |
+| q02-haiku-5-5-with-tool-1 | `claude-haiku-5-5` | with tool | find_asset | 63 | 63 | yes | ok |
+| q02-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 8 | 63 | no | ok |
 | q02-sonnet-5-5-with-tool-1 | `claude-sonnet-5-5` | with tool | find_asset | 63 | 63 | yes | ok |
-| q02-sonnet-5-5-without-tool-1 | `claude-sonnet-5-5` | without tool | - | 20 | 63 | no | ok |
+| q02-sonnet-5-5-without-tool-1 | `claude-sonnet-5-5` | without tool | - | - | 63 | no | ok |
 | q03-haiku-5-5-with-tool-1 | `claude-haiku-5-5` | with tool | find_asset | 32724 | 32724 | yes | ok |
 | q03-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 28500 | 32724 | no | ok |
 | q03-sonnet-5-5-with-tool-1 | `claude-sonnet-5-5` | with tool | find_asset | 32724 | 32724 | yes | ok |
 | q03-sonnet-5-5-without-tool-1 | `claude-sonnet-5-5` | without tool | - | - | 32724 | no | ok |
 | q04-haiku-5-5-with-tool-1 | `claude-haiku-5-5` | with tool | find_asset | 33 | 33 | yes | ok |
-| q04-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 12 | 33 | no | ok |
+| q04-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 15 | 33 | no | ok |
 | q04-sonnet-5-5-with-tool-1 | `claude-sonnet-5-5` | with tool | find_asset | 33 | 33 | yes | ok |
-| q04-sonnet-5-5-without-tool-1 | `claude-sonnet-5-5` | without tool | - | 40 | 33 | no | ok |
+| q04-sonnet-5-5-without-tool-1 | `claude-sonnet-5-5` | without tool | - | 70 | 33 | no | ok |
 | q05-haiku-5-5-with-tool-1 | `claude-haiku-5-5` | with tool | asset_odds | 43 | 43 | yes | ok |
 | q05-haiku-5-5-without-tool-1 | `claude-haiku-5-5` | without tool | - | 35 | 43 | no | ok |
 | q05-sonnet-5-5-with-tool-1 | `claude-sonnet-5-5` | with tool | asset_odds | 43 | 43 | yes | ok |
