@@ -5,8 +5,10 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"></p>
 
 <p align="center"><b>Give an agent CoinMarketCap's ranking history as numbers.</b> · <i>Sejarah ranking CoinMarketCap untuk ejen, dalam angka.</i><br>
-<a href="#cuba-dalam-60-saat">Cuba</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Laman Aktuari</a> · <a href="README.md">English</a><br>
+<a href="#cuba-dalam-60-saat">Cuba</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Laman live</a> · <a href="README.md">English</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+Dengan pelayan ini, ejen menjawab betul 20 daripada 20 soalan berangka; tanpanya, 3 daripada 20.
 
 <p align="center"><img src="docs/images/symbols-odds.gif" width="49%" alt="find_asset dan asset_odds atas laman hidup"> <img src="docs/images/cohorts.gif" width="49%" alt="cohort_table: per 1,000 aset setiap tahun masuk yang masih dalam ranking selepas 12, 24, 36, 60 bulan"></p>
 
@@ -16,6 +18,8 @@ dalam ranking, yang mana satu antara 63 token `TRUMP` yang sebenar, dan semakan 
 Python 3.10+ biasa, pustaka standard sahaja, tiada langkah pemasangan. Ia bercakap MCP melalui stdio dan membaca fail terbitan awam
 [Aktuari](https://aktuari.sasateguh.com) (jadual hayat yang dibina daripada setiap ranking bulanan CoinMarketCap
 `listings/historical` sejak Mei 2013), serta satu panggilan hidup ke `/v2/cryptocurrency/info` CoinMarketCap.
+
+Entri untuk **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 
 ## Hasil: 10 soalan yang sama, dengan dan tanpa pelayan
 
@@ -49,7 +53,7 @@ python3 examples/ask.py find_asset '{"query": "TRUMP", "limit": 3}'
 claude mcp add aktuari -e PYTHONPATH="$PWD" -e CMC_API_KEY="$CMC_API_KEY" -- python3 -m aktuari_mcp
 ```
 
-**Claude Desktop, Cursor dan klien MCP lain:** salin [`examples/mcp.json`](examples/mcp.json) ke tetapan MCP klien dan gantikan
+**Aplikasi desktop, editor dan klien MCP lain:** salin [`examples/mcp.json`](examples/mcp.json) ke tetapan MCP klien dan gantikan
 `/path/to/aktuari-mcp` dengan folder yang diklon. Isi `CMC_API_KEY` hanya untuk `live_check`; tiga alat lain berfungsi tanpa kunci,
 dan bila ia kosong `live_check` menolak tanpa memanggil CoinMarketCap. Untuk teks alat dan mesej ralat dalam Bahasa Melayu, tambah
 `AKTUARI_MCP_LANG=ms`.

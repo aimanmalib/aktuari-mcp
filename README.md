@@ -5,8 +5,10 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"></p>
 
 <p align="center"><b>Give an agent CoinMarketCap's ranking history as numbers.</b> · <i>Sejarah ranking CoinMarketCap untuk ejen, dalam angka.</i><br>
-<a href="#try-it-in-60-seconds">Try it</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Aktuari site</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="#try-it-in-60-seconds">Try it</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Live site</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+With the server, agents answered 20 of 20 numeric questions right; without it, 3 of 20.
 
 <p align="center"><img src="docs/images/symbols-odds.gif" width="49%" alt="find_asset and asset_odds on the live site"> <img src="docs/images/cohorts.gif" width="49%" alt="cohort_table: per 1,000 assets of each entry year still ranked after 12, 24, 36, 60 months"></p>
 
@@ -16,6 +18,8 @@ ranked, which of 63 `TRUMP` tokens is the real one, and a live CoinMarketCap che
 Plain Python 3.10+, standard library only, no install step. It speaks MCP over stdio and reads the public, derived files of
 [Aktuari](https://aktuari.sasateguh.com) (life tables built from every monthly CoinMarketCap `listings/historical` ranking since
 May 2013), plus one live call to CoinMarketCap's `/v2/cryptocurrency/info`.
+
+An entry to **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
 
 ## Results: the same 10 questions, with and without the server
 
@@ -49,7 +53,7 @@ python3 examples/ask.py find_asset '{"query": "TRUMP", "limit": 3}'
 claude mcp add aktuari -e PYTHONPATH="$PWD" -e CMC_API_KEY="$CMC_API_KEY" -- python3 -m aktuari_mcp
 ```
 
-**Claude Desktop, Cursor and other MCP clients:** copy [`examples/mcp.json`](examples/mcp.json) into the client's MCP settings
+**Desktop apps, editors and other MCP clients:** copy [`examples/mcp.json`](examples/mcp.json) into the client's MCP settings
 and replace `/path/to/aktuari-mcp` with the cloned folder. Fill in `CMC_API_KEY` only for `live_check`; the other three tools
 work without any key, and with it empty `live_check` refuses without calling CoinMarketCap.
 
