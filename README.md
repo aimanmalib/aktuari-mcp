@@ -2,10 +2,10 @@
 
 <h1 align="center">Aktuari MCP</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"></p>
+<p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"> <a href="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml/badge.svg" alt="CI: tests"></a></p>
 
 <p align="center"><b>Give an agent CoinMarketCap's ranking history as numbers.</b> · <i>Sejarah ranking CoinMarketCap untuk ejen, dalam angka.</i><br>
-<a href="#try-it-in-60-seconds">Try it</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Live site</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/bn5usMZzWgo">▶ demo video, 81 s</a> · <a href="#try-it-in-60-seconds">Try it</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Live site</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 With the server, agents answered 20 of 20 numeric questions right; without it, 3 of 20.
@@ -20,6 +20,17 @@ Plain Python 3.10+, standard library only, no install step. It speaks MCP over s
 May 2013), plus one live call to CoinMarketCap's `/v2/cryptocurrency/info`.
 
 An entry to **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
+
+| Required item | Where |
+|---|---|
+| Public repo | https://github.com/aimanmalib/aktuari-mcp |
+| Demo video | [▶ https://youtu.be/bn5usMZzWgo](https://youtu.be/bn5usMZzWgo) (81 s) |
+| Post on X | https://x.com/aimanmalib_/status/2130575198323974452 |
+| DoraHacks entry | https://dorahacks.io/buidl/53813 |
+| Live endpoint / site | https://aktuari.sasateguh.com (the derived files this server reads) and CoinMarketCap `/v2/cryptocurrency/info` through `live_check` |
+| Evidence of real calls | [`docs/receipts/`](docs/receipts/) (live `live_check` receipt) and [`eval/summary.json`](eval/summary.json) (40 agent runs, each a file in [`eval/runs/`](eval/runs/)) |
+| Note on the API | [Where the API got in the way](#where-the-api-got-in-the-way) |
+| Track | AI Agents and Automation |
 
 ## Results: the same 10 questions, with and without the server
 
@@ -98,6 +109,41 @@ index letter, one life-index bucket, `shares.csv`), caches them under `~/.cache/
 - **A checkable answer.** `live_check` asks `/v2/cryptocurrency/info` right now and shows the credit it cost. Recorded receipt
   ([docs/receipts/live-check-2026-12-09.json](docs/receipts/live-check-2026-12-09.json)): id 1, HTTP 200, `credit_count` 1,
   572 ms; symbol, name and date added match Aktuari's record.
+
+`live_check` from Python, with your own key in the environment (run from the cloned folder):
+
+```python
+import json, os, sys
+
+sys.path.insert(0, "examples")
+from ask import call  # examples/ask.py: starts the server, does the handshake, makes one tools/call
+
+assert os.environ["CMC_API_KEY"]  # your own key; the server sends it as a header, nothing prints it
+reply = call("live_check", {"id": 1})
+print(json.dumps(reply["result"]["structuredContent"]["receipt"], indent=1))
+```
+
+The receipt it printed on 9 December 2026 (from [docs/receipts/live-check-2026-12-09.json](docs/receipts/live-check-2026-12-09.json), trimmed):
+
+```json
+{
+ "url": "https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=1",
+ "curl": "curl -sS -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" 'https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=1'",
+ "http_status": 200,
+ "credit_count": 1,
+ "elapsed_ms": 572,
+ "checked_at": "2026-12-09T03:06:10Z"
+}
+```
+
+## Where the API got in the way
+
+- **A symbol is not an asset.** `/v2/cryptocurrency/info?symbol=PEPE` returned 33 assets under the one symbol and no rank to tell them apart. An agent cannot see from that reply which one is ranked, so `find_asset` orders them from the ranking files and says how many share the symbol.
+- **`info` does not say whether an asset is active.** `live_check` can confirm the symbol, name and date added, not the status. Status comes from `map`, read when the site builds its files.
+- **No endpoint says how long an asset stayed ranked.** The answer exists only across 164 monthly `listings/historical` rankings (243 calls, 7,445 credits, Startup plan). An agent cannot spend that on one question. So this server reads the site's derived files and makes one live call.
+- **The keyless API refuses after a few calls.** 4 of 9 keyless calls spaced 30 seconds apart came back HTTP 429 with error code 1022, so `live_check` needs your own key.
+
+Each point can be reproduced with the `curl` commands in Aktuari's [`FEEDBACK.md`](https://github.com/aimanmalib/aktuari/blob/main/FEEDBACK.md).
 
 ## Tests
 

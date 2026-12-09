@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-09
 
+- README (English and Bahasa Melayu): "Where the API got in the way" notes, a table of the hackathon's required items with
+  links (repo, demo video, post on X, DoraHacks entry, live site, evidence, track), a `live_check` example in Python with the recorded
+  receipt, and a CI badge. A test runs that example against a local stand-in for CoinMarketCap and checks the receipt shown.
+- CI: GitHub Actions runs the offline unit tests on Python 3.10 and 3.12 for every push and pull request, without secrets.
 - Package metadata: `readme`, keywords and project links (homepage, repository, changelog) in `pyproject.toml`.
 - Demo video build: `demo/show.py` gains `live` and `eval` scenes, real runs recorded in `demo/scenes/*.cast`, and
   `demo/video.py` turns them into an 81 s 1920×1080 video with burned-in subtitles (text and timing in `demo/video.json`).

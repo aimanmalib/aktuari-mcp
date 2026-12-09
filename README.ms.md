@@ -2,10 +2,10 @@
 
 <h1 align="center">Aktuari MCP</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"></p>
+<p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/MCP-stdio-E8A23A" alt="MCP over stdio"> <a href="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/aktuari-mcp/actions/workflows/ci.yml/badge.svg" alt="CI: ujian"></a></p>
 
 <p align="center"><b>Give an agent CoinMarketCap's ranking history as numbers.</b> · <i>Sejarah ranking CoinMarketCap untuk ejen, dalam angka.</i><br>
-<a href="#cuba-dalam-60-saat">Cuba</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Laman langsung</a> · <a href="README.md">English</a><br>
+<a href="https://youtu.be/bn5usMZzWgo">▶ video demo, 81 s</a> · <a href="#cuba-dalam-60-saat">Cuba</a> · <a href="docs/EVAL.md">Eval</a> · <a href="https://aktuari.sasateguh.com">Laman langsung</a> · <a href="README.md">English</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Dengan pelayan ini, ejen menjawab betul 20 daripada 20 soalan berangka; tanpanya, 3 daripada 20.
@@ -20,6 +20,17 @@ Python 3.10+ biasa, pustaka standard sahaja, tiada langkah pemasangan. Ia bercak
 `listings/historical` sejak Mei 2013), serta satu panggilan hidup ke `/v2/cryptocurrency/info` CoinMarketCap.
 
 Entri untuk **Build with CMC: API Hackathon Round 2** (#BuildwithCMC).
+
+| Item wajib | Di mana |
+|---|---|
+| Repo awam | https://github.com/aimanmalib/aktuari-mcp |
+| Video demo | [▶ https://youtu.be/bn5usMZzWgo](https://youtu.be/bn5usMZzWgo) (81 s, Inggeris) |
+| Pos di X | https://x.com/aimanmalib_/status/2130575198323974452 |
+| Entri DoraHacks | https://dorahacks.io/buidl/53813 |
+| Endpoint / laman langsung | https://aktuari.sasateguh.com (fail terbitan yang dibaca pelayan ini) dan `/v2/cryptocurrency/info` CoinMarketCap melalui `live_check` |
+| Bukti panggilan sebenar | [`docs/receipts/`](docs/receipts/) (resit `live_check` hidup) dan [`eval/summary.json`](eval/summary.json) (40 larian ejen, setiap satu fail dalam [`eval/runs/`](eval/runs/)) |
+| Nota tentang API | [Di mana API menghalang](#di-mana-api-menghalang) |
+| Trek | AI Agents and Automation |
 
 ## Hasil: 10 soalan yang sama, dengan dan tanpa pelayan
 
@@ -100,6 +111,41 @@ mengehadkan saiz setiap muat turun.
 - **Jawapan yang boleh disemak.** `live_check` bertanya `/v2/cryptocurrency/info` sekarang juga dan menunjukkan kredit yang digunakan.
   Resit yang dirakam ([docs/receipts/live-check-2026-12-09.json](docs/receipts/live-check-2026-12-09.json)): id 1, HTTP 200,
   `credit_count` 1, 572 ms; simbol, nama dan tarikh tambah sepadan dengan rekod Aktuari.
+
+`live_check` daripada Python, dengan kunci anda sendiri dalam persekitaran (jalankan dari folder yang diklon):
+
+```python
+import json, os, sys
+
+sys.path.insert(0, "examples")
+from ask import call  # examples/ask.py: memulakan pelayan, berjabat tangan, membuat satu tools/call
+
+assert os.environ["CMC_API_KEY"]  # kunci anda sendiri; pelayan menghantarnya sebagai pengepala, tiada apa mencetaknya
+reply = call("live_check", {"id": 1})
+print(json.dumps(reply["result"]["structuredContent"]["receipt"], indent=1))
+```
+
+Resit yang dicetaknya pada 9 Disember 2026 (daripada [docs/receipts/live-check-2026-12-09.json](docs/receipts/live-check-2026-12-09.json), dipangkas):
+
+```json
+{
+ "url": "https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=1",
+ "curl": "curl -sS -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" 'https://pro-api.coinmarketcap.com/v2/cryptocurrency/info?id=1'",
+ "http_status": 200,
+ "credit_count": 1,
+ "elapsed_ms": 572,
+ "checked_at": "2026-12-09T03:06:10Z"
+}
+```
+
+## Di mana API menghalang
+
+- **Satu simbol bukan satu aset.** `/v2/cryptocurrency/info?symbol=PEPE` memulangkan 33 aset di bawah simbol yang sama tanpa ranking untuk membezakannya. Ejen tidak dapat melihat daripada jawapan itu yang mana satu dalam ranking, jadi `find_asset` menyusunnya daripada fail ranking dan menyebut berapa banyak aset berkongsi simbol itu.
+- **`info` tidak menyatakan sama ada aset itu aktif.** `live_check` boleh mengesahkan simbol, nama dan tarikh tambah, bukan statusnya. Status datang daripada `map`, dibaca ketika laman membina failnya.
+- **Tiada endpoint yang menyatakan berapa lama aset kekal dalam ranking.** Jawapannya hanya wujud merentas 164 ranking bulanan `listings/historical` (243 panggilan, 7,445 kredit, pelan Startup). Ejen tidak mampu membelanjakan sebanyak itu untuk satu soalan. Jadi pelayan ini membaca fail terbitan laman dan membuat satu panggilan hidup.
+- **API tanpa kunci menolak selepas beberapa panggilan.** 4 daripada 9 panggilan tanpa kunci yang dijarakkan 30 saat dijawab HTTP 429 dengan kod ralat 1022, jadi `live_check` memerlukan kunci anda sendiri.
+
+Setiap perkara boleh diulang dengan arahan `curl` dalam [`FEEDBACK.md`](https://github.com/aimanmalib/aktuari/blob/main/FEEDBACK.md) Aktuari.
 
 ## Ujian
 

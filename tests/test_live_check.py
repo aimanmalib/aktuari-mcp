@@ -1,11 +1,14 @@
 """live_check against a local stand-in for CoinMarketCap (http.server): no network, no real key."""
 
 import json
+import re
+import subprocess
+import sys
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from tests.bantu import call, server, stdio_session
+from tests.bantu import AKAR, call, env, server, stdio_session
 
 KEY = "uji-" + "nilai-palsu"  # a stand-in; built so it does not look like a real key
 
@@ -105,6 +108,26 @@ class LiveCheck(unittest.TestCase):
         self.assertFalse(out[1]["result"]["isError"])
         self.assertNotIn(KEY, json.dumps(out) + err)
         self.assertEqual(FakeCmc.seen[-1]["key"], KEY)
+
+
+    def test_readme_snippet_runs_and_its_reply_matches_the_receipt(self):
+        receipt = json.loads((AKAR / "docs" / "receipts" / "live-check-2026-12-09.json").read_text(encoding="utf-8"))["receipt"]
+        for readme in ("README.md", "README.ms.md"):
+            blocks = re.findall(r"```(\w*)\n(.*?)```", (AKAR / readme).read_text(encoding="utf-8"), re.S)
+            code = [b for lang, b in blocks if lang == "python" and "live_check" in b]
+            shown = [json.loads(b) for lang, b in blocks if lang == "json" and "credit_count" in b]
+            self.assertEqual((len(code), len(shown)), (1, 1), readme)
+            self.assertIn('os.environ["CMC_API_KEY"]', code[0])
+            self.assertEqual(shown[0], {k: receipt[k] for k in shown[0]}, readme)  # every number shown = the recorded receipt
+            self.assertIn("$CMC_API_KEY", shown[0]["curl"])
+            FakeCmc.seen = []
+            p = subprocess.run([sys.executable, "-c", code[0]], cwd=AKAR, capture_output=True, text=True, timeout=60,
+                               env=env(AKTUARI_MCP_CMC_BASE=self.base, CMC_API_KEY=KEY))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            out = json.loads(p.stdout)
+            self.assertEqual((out["http_status"], out["credit_count"]), (200, 1), readme)
+            self.assertNotIn(KEY, p.stdout + p.stderr)
+            self.assertEqual(FakeCmc.seen, [{"path": "/v2/cryptocurrency/info?id=1", "key": KEY}])
 
 
 if __name__ == "__main__":

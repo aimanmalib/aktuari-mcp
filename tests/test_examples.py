@@ -49,5 +49,14 @@ class TestExamples(unittest.TestCase):
         self.assertTrue((bantu.AKAR / meta["readme"]).is_file())
 
 
+    def test_server_version_matches_package_and_changelog(self):
+        import re
+        from aktuari_mcp import __version__
+        toml = (bantu.AKAR / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertEqual(re.search(r'^version = "([^"]+)"', toml, re.M).group(1), __version__)
+        top = re.search(r"^## (\S+)", (bantu.AKAR / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
+        self.assertEqual(top, __version__)
+
+
 if __name__ == "__main__":
     unittest.main()
