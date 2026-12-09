@@ -1,0 +1,162 @@
+{
+ "runs_with": 20,
+ "runs_without": 20,
+ "correct_with": 20,
+ "correct_without": 3,
+ "tool_called_with": 20,
+ "failed_with": 0,
+ "failed_without": 0,
+ "answer_line_with": 20,
+ "answer_line_without": 19,
+ "snapshot": [
+  "2026-12-08 19:00 UTC"
+ ],
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "models_reported": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "claude_code_version": [
+  "2.1.340"
+ ],
+ "api_key_sources": [
+  "none"
+ ],
+ "by_model": {
+  "claude-haiku-5-5": {
+   "with": [
+    10,
+    10
+   ],
+   "without": [
+    1,
+    10
+   ]
+  },
+  "claude-sonnet-5-5": {
+   "with": [
+    10,
+    10
+   ],
+   "without": [
+    2,
+    10
+   ]
+  }
+ },
+ "by_question": {
+  "q01": {
+   "truth": 35336,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    2,
+    2
+   ]
+  },
+  "q02": {
+   "truth": 63,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q03": {
+   "truth": 32724,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q04": {
+   "truth": 33,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q05": {
+   "truth": 43,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    1,
+    2
+   ]
+  },
+  "q06": {
+   "truth": 146,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q07": {
+   "truth": 387,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q08": {
+   "truth": 368,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q09": {
+   "truth": 10.61,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  },
+  "q10": {
+   "truth": 3.4,
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    2
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "q09-haiku-5-5-without-tool-1",
+ "question": "q09",
+ "kind": "pct",
+ "model_requested": "claude-haiku-5-5",
+ "model": "claude-haiku-5-5",
+ "arm": "without_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:28:05+00:00",
+ "duration_ms": 8894,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [],
+  "mcp_servers": []
+ },
+ "num_turns": 1,
+ "tool_calls": [],
+ "answer": "I can't query CoinMarketCap from here. No CoinMarketCap tool is available in this session, so this is an estimate, not a looked-up figure. CoinMarketCap tracks many thousands of Ethereum-platform tokens, and a substantial share of its historical listings are now marked inactive. A rough guess is somewhere around a quarter to a third. To get the exact figure, you could query the CMC API (`/v1/cryptocurrency/map` with `listing_status=active,inactive` and filter on platform) or run a CoinMarketCap MCP server if you have one.\n\nANSWER: 28",
+ "truth": 10.61,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 28.0,
+  "has_answer_line": true,
+  "correct": false,
+  "tool_called": false,
+  "tools_used": []
+ }
+}

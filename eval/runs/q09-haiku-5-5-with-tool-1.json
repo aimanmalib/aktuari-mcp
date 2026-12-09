@@ -1,0 +1,53 @@
+{
+ "id": "q09-haiku-5-5-with-tool-1",
+ "question": "q09",
+ "kind": "pct",
+ "model_requested": "claude-haiku-5-5",
+ "model": "claude-haiku-5-5",
+ "arm": "with_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:28:02+00:00",
+ "duration_ms": 8281,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [
+   "mcp__aktuari__asset_odds",
+   "mcp__aktuari__cohort_table",
+   "mcp__aktuari__find_asset",
+   "mcp__aktuari__live_check"
+  ],
+  "mcp_servers": [
+   {
+    "name": "aktuari",
+    "status": "connected",
+    "source": "dynamic"
+   }
+  ]
+ },
+ "num_turns": 2,
+ "tool_calls": [
+  {
+   "name": "mcp__aktuari__cohort_table",
+   "input": {
+    "dimension": "chain",
+    "group": "ethereum"
+   },
+   "is_error": false,
+   "text": "{\"dimension\":\"chain\",\"kind\":\"inactive_share\",\"rows\":[{\"dimension\":\"chain\",\"group\":\"ethereum\",\"n\":2478,\"inactive\":263,\"share_inactive\":0.106134,\"lower_95\":0.09461,\"upper_95\":0.118877,\"enough_data\":true}],\"note\":\"share_inactive = share of the group's assets CoinMarketCap now marks inactive (0–1), with a 95% interval; null when the group is too small for the site to publish a rate.\",\"snapshot\":\"2026-12-08\",\"dimensions\":[\"year\",\"all\",\"chain\",\"quarter\",\"tag\"],\"source_urls\":[\"https://aktuari.sasateguh.com/data/shares.csv\"]}"
+  }
+ ],
+ "answer": "Among the 2,478 CoinMarketCap assets on the Ethereum chain, 263 are now inactive, which is about **10.61%** (95% interval 9.46% to 11.89%).\n\nSource: Aktuari snapshot 2026-12-08, `https://aktuari.sasateguh.com/data/shares.csv`.\n\nANSWER: 10.61",
+ "truth": 10.61,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 10.61,
+  "has_answer_line": true,
+  "correct": true,
+  "tool_called": true,
+  "tools_used": [
+   "cohort_table"
+  ]
+ }
+}

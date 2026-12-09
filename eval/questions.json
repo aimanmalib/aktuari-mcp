@@ -1,0 +1,25 @@
+{
+ "context": "Questions about CoinMarketCap's monthly historical ranking as published by Aktuari (https://aktuari.sasateguh.com). The answer key is computed by eval/truth.py from the site's published files.",
+ "questions": [
+  {"id": "q01", "kind": "id", "truth": {"kind": "best_ranked_id", "args": ["TRUMP"]},
+   "text": "Many crypto assets on CoinMarketCap use the ticker symbol TRUMP. What is the CoinMarketCap id of the TRUMP asset that is ranked highest right now?"},
+  {"id": "q02", "kind": "count", "truth": {"kind": "same_symbol_count", "args": ["TRUMP"]},
+   "text": "How many assets listed on CoinMarketCap (active, inactive or untracked) carry exactly the ticker symbol TRUMP?"},
+  {"id": "q03", "kind": "id", "truth": {"kind": "best_ranked_id", "args": ["CAT"]},
+   "text": "Several CoinMarketCap assets use the ticker symbol CAT. What is the CoinMarketCap id of the CAT asset that is ranked highest right now?"},
+  {"id": "q04", "kind": "count", "truth": {"kind": "same_symbol_count", "args": ["PEPE"]},
+   "text": "How many assets listed on CoinMarketCap (active, inactive or untracked) carry exactly the ticker symbol PEPE?"},
+  {"id": "q05", "kind": "months", "truth": {"kind": "months_ranked", "args": [24478]},
+   "text": "The asset with CoinMarketCap id 24478 is still in the ranking. How many months have passed since its first month in CoinMarketCap's monthly historical ranking?"},
+  {"id": "q06", "kind": "months", "truth": {"kind": "months_ranked", "args": [16]},
+   "text": "The asset with CoinMarketCap id 16 has left the ranking. For how many months (counting the first and the last month) did it appear in CoinMarketCap's monthly historical ranking?"},
+  {"id": "q07", "kind": "per_1000", "truth": {"kind": "still_ranked_per_1000", "args": [2021, 24]},
+   "text": "Of every 1,000 crypto assets that first entered CoinMarketCap's monthly ranking in 2021, how many were still ranked 24 months after entering?"},
+  {"id": "q08", "kind": "per_1000", "truth": {"kind": "still_ranked_per_1000", "args": [2018, 60]},
+   "text": "Of every 1,000 crypto assets that first entered CoinMarketCap's monthly ranking in 2018, how many were still ranked 60 months after entering?"},
+  {"id": "q09", "kind": "pct", "truth": {"kind": "inactive_share_pct", "args": ["chain", "ethereum"]},
+   "text": "Among CoinMarketCap assets whose token platform is Ethereum (active plus inactive listings), what percentage are now inactive?"},
+  {"id": "q10", "kind": "pct", "truth": {"kind": "inactive_share_pct", "args": ["tag", "memes"]},
+   "text": "Among CoinMarketCap assets tagged \"memes\" (active plus inactive listings), what percentage are now inactive?"}
+ ]
+}

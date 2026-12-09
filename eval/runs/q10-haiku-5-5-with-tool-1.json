@@ -1,0 +1,53 @@
+{
+ "id": "q10-haiku-5-5-with-tool-1",
+ "question": "q10",
+ "kind": "pct",
+ "model_requested": "claude-haiku-5-5",
+ "model": "claude-haiku-5-5",
+ "arm": "with_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:28:06+00:00",
+ "duration_ms": 8316,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [
+   "mcp__aktuari__asset_odds",
+   "mcp__aktuari__cohort_table",
+   "mcp__aktuari__find_asset",
+   "mcp__aktuari__live_check"
+  ],
+  "mcp_servers": [
+   {
+    "name": "aktuari",
+    "status": "connected",
+    "source": "dynamic"
+   }
+  ]
+ },
+ "num_turns": 2,
+ "tool_calls": [
+  {
+   "name": "mcp__aktuari__cohort_table",
+   "input": {
+    "dimension": "tag",
+    "group": "memes"
+   },
+   "is_error": false,
+   "text": "{\"dimension\":\"tag\",\"kind\":\"inactive_share\",\"rows\":[{\"dimension\":\"tag\",\"group\":\"memes\",\"n\":265,\"inactive\":9,\"share_inactive\":0.033962,\"lower_95\":0.017969,\"upper_95\":0.063274,\"enough_data\":true}],\"note\":\"share_inactive = share of the group's assets CoinMarketCap now marks inactive (0–1), with a 95% interval; null when the group is too small for the site to publish a rate.\",\"snapshot\":\"2026-12-08\",\"dimensions\":[\"year\",\"all\",\"chain\",\"quarter\",\"tag\"],\"source_urls\":[\"https://aktuari.sasateguh.com/data/shares.csv\"]}"
+  }
+ ],
+ "answer": "About 3.4% of CoinMarketCap assets tagged \"memes\" are now inactive: 9 of 265 listings (active plus inactive). The 95% interval is roughly 1.8% to 6.3%.\n\nFigures are from the 2026-12-08 snapshot, source: https://aktuari.sasateguh.com/data/shares.csv\n\nANSWER: 3.4",
+ "truth": 3.4,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 3.4,
+  "has_answer_line": true,
+  "correct": true,
+  "tool_called": true,
+  "tools_used": [
+   "cohort_table"
+  ]
+ }
+}

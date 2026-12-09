@@ -1,0 +1,30 @@
+{
+ "id": "q10-sonnet-5-5-without-tool-1",
+ "question": "q10",
+ "kind": "pct",
+ "model_requested": "claude-sonnet-5-5",
+ "model": "claude-sonnet-5-5",
+ "arm": "without_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:29:03+00:00",
+ "duration_ms": 10008,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [],
+  "mcp_servers": []
+ },
+ "num_turns": 1,
+ "tool_calls": [],
+ "answer": "I couldn't look this up, so this is an estimate rather than a measured figure.\n\nI can't query CoinMarketCap's live data from here. My reasoning is that the \"memes\" tag has a few thousand actively tracked coins, and memecoins churn quickly, with many rug-pulled, abandoned or delisted. CoinMarketCap's inactive listings across all assets are also a large share of the total. I'd put the inactive share of the memes tag at roughly 40%, with real uncertainty either way.\n\nANSWER: 40",
+ "truth": 3.4,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 40.0,
+  "has_answer_line": true,
+  "correct": false,
+  "tool_called": false,
+  "tools_used": []
+ }
+}

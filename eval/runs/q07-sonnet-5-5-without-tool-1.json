@@ -1,0 +1,30 @@
+{
+ "id": "q07-sonnet-5-5-without-tool-1",
+ "question": "q07",
+ "kind": "per_1000",
+ "model_requested": "claude-sonnet-5-5",
+ "model": "claude-sonnet-5-5",
+ "arm": "without_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:28:45+00:00",
+ "duration_ms": 10513,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [],
+  "mcp_servers": []
+ },
+ "num_turns": 1,
+ "tool_calls": [],
+ "answer": "I couldn't look this up, so this is an estimate and not a figure from the data. It rests on my general recollection of crypto survival studies.\n\nAssets that entered the ranking in 2021 mostly arrived near the market peak. They then went through the 2022 bear market and the collapses of Terra and FTX. Failure rates for crypto assets over a two-year window have generally been high, often around half or more for cohorts that launched at the top of a cycle. I put the 24-month survival rate at roughly 40%.\n\nANSWER: 400",
+ "truth": 387,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 400.0,
+  "has_answer_line": true,
+  "correct": false,
+  "tool_called": false,
+  "tools_used": []
+ }
+}

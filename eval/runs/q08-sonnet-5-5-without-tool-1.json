@@ -1,0 +1,30 @@
+{
+ "id": "q08-sonnet-5-5-without-tool-1",
+ "question": "q08",
+ "kind": "per_1000",
+ "model_requested": "claude-sonnet-5-5",
+ "model": "claude-sonnet-5-5",
+ "arm": "without_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:28:53+00:00",
+ "duration_ms": 9102,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [],
+  "mcp_servers": []
+ },
+ "num_turns": 1,
+ "tool_calls": [],
+ "answer": "I couldn't look this up, so this is an estimate from what I know of coin survival rates, not a figure from the data.\n\n2018 was the peak of the ICO boom, and many tokens that entered CoinMarketCap's rankings that year faded quickly during the 2018 to 2019 bear market. CoinMarketCap also delists inactive or untraded assets over time. Studies of coin survival generally find that a clear majority of assets are gone from rankings within five years. Based on that, I'd guess roughly a quarter of the 2018 cohort was still ranked 60 months after entry.\n\nANSWER: 250",
+ "truth": 368,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 250.0,
+  "has_answer_line": true,
+  "correct": false,
+  "tool_called": false,
+  "tools_used": []
+ }
+}

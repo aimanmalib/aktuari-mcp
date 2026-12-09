@@ -1,0 +1,53 @@
+{
+ "id": "q08-haiku-5-5-with-tool-1",
+ "question": "q08",
+ "kind": "per_1000",
+ "model_requested": "claude-haiku-5-5",
+ "model": "claude-haiku-5-5",
+ "arm": "with_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:27:57+00:00",
+ "duration_ms": 7925,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [
+   "mcp__aktuari__asset_odds",
+   "mcp__aktuari__cohort_table",
+   "mcp__aktuari__find_asset",
+   "mcp__aktuari__live_check"
+  ],
+  "mcp_servers": [
+   {
+    "name": "aktuari",
+    "status": "connected",
+    "source": "dynamic"
+   }
+  ]
+ },
+ "num_turns": 2,
+ "tool_calls": [
+  {
+   "name": "mcp__aktuari__cohort_table",
+   "input": {
+    "dimension": "year",
+    "group": "2018"
+   },
+   "is_error": false,
+   "text": "{\"dimension\":\"year\",\"kind\":\"life_table\",\"per\":1000,\"first_month\":\"2013-05\",\"milestone_months\":[12,24,36,60],\"rows\":[{\"group\":\"2018\",\"per\":1000,\"months_observed\":108,\"still_ranked\":{\"12\":891,\"24\":760,\"36\":607,\"60\":368}}],\"note\":\"still_ranked[m] = of every 1,000 assets first ranked in that year, how many were still in the monthly ranking m months later (null = the cohort is not that old yet). A description of past assets, not a forecast. For a young cohort the values at its oldest ages rest on the few assets that reached them.\",\"table\":[{\"age_months\":0,\"still_ranked\":1000,\"left_within_next_12m_pct\":10.9},{\"age_months\":12,\"still_ranked\":891,\"left_within_next_12m_pct\":14.7},{\"age_months\":24,\"still_ranked\":760,\"left_within_next_12m_pct\":20.1},{\"age_months\":36,\"still_ranked\":607,\"left_within_next_12m_pct\":22.7},{\"age_months\":48,\"still_ranked\":469,\"left_within_next_12m_pct\":21.5},{\"age_months\":60,\"still_ranked\":368,\"left_within_next_12m_pct\":15.5},{\"age_months\":72,\"still_ranked\":311,\"left_within_next_12m_pct\":36.7},{\"age_months\":84,\"still_ranked\":197,\"left_within_next_12m_pct\":22.8},{\"age_months\":96,\"still_ranked\":152,\"left_within_next_12m_pct\":9.9},{\"age_months\":108,\"still_ranked\":137,\"left_within_next_12m_pct\":null}],\"snapshot\":\"2026-12-08\",\"dimensions\":[\"year\",\"all\",\"chain\",\"quarter\",\"tag\"],\"source_urls\":[\"https://aktuari.sasateguh.com/aset/\"]}"
+  }
+ ],
+ "answer": "Of every 1,000 assets first ranked in CoinMarketCap's monthly ranking in 2018, **368** were still ranked 60 months later.\n\nThe life table for the 2018 cohort, from Aktuari's snapshot of 2026-12-08 (source: https://aktuari.sasateguh.com/aset/), gives these survival counts:\n\n| Months after entry | Still ranked (per 1,000) |\n|---|---|\n| 12 | 891 |\n| 24 | 760 |\n| 36 | 607 |\n| 60 | 368 |\n\nThis is a description of past assets, not a forecast.\n\nANSWER: 368",
+ "truth": 368,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 368.0,
+  "has_answer_line": true,
+  "correct": true,
+  "tool_called": true,
+  "tools_used": [
+   "cohort_table"
+  ]
+ }
+}

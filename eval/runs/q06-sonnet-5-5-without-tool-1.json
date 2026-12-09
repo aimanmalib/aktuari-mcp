@@ -1,0 +1,30 @@
+{
+ "id": "q06-sonnet-5-5-without-tool-1",
+ "question": "q06",
+ "kind": "months",
+ "model_requested": "claude-sonnet-5-5",
+ "model": "claude-sonnet-5-5",
+ "arm": "without_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:28:38+00:00",
+ "duration_ms": 11429,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [],
+  "mcp_servers": []
+ },
+ "num_turns": 1,
+ "tool_calls": [],
+ "answer": "I couldn't look this up, so this is an estimate and not a lookup of the actual data. I believe CoinMarketCap id 16 is Quark (QRK), though I'm not certain of that.\n\nQuark launched in mid-2013 and I'd expect it to show up in the monthly snapshots from about late 2013. It then slid down the rankings and probably dropped out around 2017 to 2018. That gives roughly four years of monthly snapshots, so about 50 months.\n\nANSWER: 50",
+ "truth": 146,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 50.0,
+  "has_answer_line": true,
+  "correct": false,
+  "tool_called": false,
+  "tools_used": []
+ }
+}

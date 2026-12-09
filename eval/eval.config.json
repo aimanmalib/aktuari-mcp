@@ -1,0 +1,17 @@
+{
+ "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+ "repeats": {"with_tool": 1, "without_tool": 1},
+ "concurrency": 4,
+ "run_timeout_seconds": 300,
+ "server_name": "aktuari",
+ "prompt": "{question}\n\nAnswer as precisely as you can. If tools are available to you, use them. If you cannot look the data up, give your best estimate. End your reply with one final line in exactly this form: ANSWER: <number> (digits only: no units, no words).",
+ "tolerance": {
+  "id": {"abs": 0},
+  "count": {"abs": 0},
+  "months": {"abs": 1},
+  "per_1000": {"abs": 1},
+  "pct": {"rel": 0.01, "abs": 0.1}
+ },
+ "tool_text_max_chars": 1500,
+ "answer_max_chars": 4000
+}

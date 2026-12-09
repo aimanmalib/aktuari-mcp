@@ -1,0 +1,53 @@
+{
+ "id": "q01-haiku-5-5-with-tool-1",
+ "question": "q01",
+ "kind": "id",
+ "model_requested": "claude-haiku-5-5",
+ "model": "claude-haiku-5-5",
+ "arm": "with_tool",
+ "repeat": 1,
+ "started_at": "2026-12-09T03:27:24+00:00",
+ "duration_ms": 11007,
+ "error": null,
+ "init": {
+  "apiKeySource": "none",
+  "claude_code_version": "2.1.340",
+  "tools": [
+   "mcp__aktuari__asset_odds",
+   "mcp__aktuari__cohort_table",
+   "mcp__aktuari__find_asset",
+   "mcp__aktuari__live_check"
+  ],
+  "mcp_servers": [
+   {
+    "name": "aktuari",
+    "status": "connected",
+    "source": "dynamic"
+   }
+  ]
+ },
+ "num_turns": 2,
+ "tool_calls": [
+  {
+   "name": "mcp__aktuari__find_asset",
+   "input": {
+    "query": "TRUMP",
+    "limit": 20
+   },
+   "is_error": false,
+   "text": "{\"query\":\"TRUMP\",\"snapshot\":\"2026-12-08\",\"total_matches\":174,\"shown\":20,\"same_symbol_count\":63,\"ambiguous\":true,\"candidates\":[{\"id\":35336,\"symbol\":\"TRUMP\",\"name\":\"OFFICIAL TRUMP\",\"status\":\"active\",\"date_added\":\"2025-01-18\",\"chain\":\"solana\",\"ranked_now\":true,\"rank_now\":105,\"last_ranked_month\":\"2026-12\",\"exit_within_12m_pct\":9.6,\"url\":\"https://aktuari.sasateguh.com/aset/?id=35336\",\"match\":\"symbol\",\"ambiguous\":true},{\"id\":27872,\"symbol\":\"TRUMP\",\"name\":\"MAGA (magamemecoin.com)\",\"status\":\"active\",\"date_added\":\"2023-08-18\",\"chain\":\"ethereum\",\"ranked_now\":true,\"rank_now\":2217,\"last_ranked_month\":\"2026-12\",\"exit_within_12m_pct\":19,\"url\":\"https://aktuari.sasateguh.com/aset/?id=27872\",\"match\":\"symbol\",\"ambiguous\":true},{\"id\":32835,\"symbol\":\"TRUMP\",\"name\":\"CRAZY TRUMP\",\"status\":\"active\",\"date_added\":\"2024-08-27\",\"chain\":\"bnb\",\"ranked_now\":true,\"rank_now\":5411,\"last_ranked_month\":\"2026-12\",\"exit_within_12m_pct\":39,\"url\":\"https://aktuari.sasateguh.com/aset/?id=32835\",\"match\":\"symbol\",\"ambiguous\":true},{\"id\":32932,\"symbol\":\"TRUMP\",\"name\":\"TRUMP MAGA SUPER\",\"status\":\"active\",\"date_added\":\"2024-09-04\",\"chain\":\"bnb\",\"ranked_now\":true,\"rank_now\":5422,\"last_ranked_month\":\"2026-12\",\"exit_within_12m_pct\":39,\"url\":\"https://aktuari.sasateguh.com/aset/?id=32932\",\"match\":\"symbol\",\"ambiguous\":true},{\"id\":27964,\"symbol\":\"MAGA\",\"name\":\"TRUMP\",\"status\":\"active\",\"date_added\":\"2023-09-04\",\"chain\":\"bnb\",\"ranked_now\":true,\"rank_now\":7195,\"last_ranked_month\":\"2026-12\",\"exit_within_12m_pct\":39,\"url\":\"https://a"
+  }
+ ],
+ "answer": "The highest-ranked TRUMP is **OFFICIAL TRUMP**, CoinMarketCap id **35336**, on Solana, at rank 105 in the snapshot dated 2026-12-08.\n\nOf the 63 assets sharing the TRUMP symbol, the lookup lists the ranked ones first, best rank first. The next ranked TRUMP is MAGA (magamemecoin.com) at rank 2217, so the gap is large. I did not check the 43 lower-ordered symbol matches beyond the first 20 returned, but the ordering means none of them should outrank 35336.\n\nSource: https://aktuari.sasateguh.com/aset/?id=35336\n\nANSWER: 35336",
+ "truth": 35336,
+ "snapshot": "2026-12-08 19:00 UTC",
+ "score": {
+  "answer_value": 35336.0,
+  "has_answer_line": true,
+  "correct": true,
+  "tool_called": true,
+  "tools_used": [
+   "find_asset"
+  ]
+ }
+}
