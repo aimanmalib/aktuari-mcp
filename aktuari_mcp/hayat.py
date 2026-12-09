@@ -70,3 +70,26 @@ def fill(template, **values):
     for k, v in values.items():
         template = template.replace("{" + k + "}", str(v))
     return template
+
+
+def _num(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def share_row(r):
+    """One row of the site's /data/shares.csv: the share of a group's assets that are now inactive, with a 95% interval
+    (empty share = too few assets for the site to publish a rate)."""
+    share = _num(r["share_inactive"]) if r["share_inactive"] else None
+    return {
+        "dimension": r["dimension"],
+        "group": r["group"],
+        "n": int(r["n"]),
+        "inactive": int(r["inactive"]),
+        "share_inactive": share,
+        "lower_95": _num(r["lower_95"]) if r["lower_95"] else None,
+        "upper_95": _num(r["upper_95"]) if r["upper_95"] else None,
+        "enough_data": share is not None,
+    }

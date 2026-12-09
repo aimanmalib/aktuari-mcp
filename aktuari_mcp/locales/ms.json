@@ -17,6 +17,12 @@
       "title": "Semak satu aset secara langsung dengan CoinMarketCap",
       "description": "Membuat satu panggilan langsung ke /v2/cryptocurrency/info CoinMarketCap bagi `id` ini dengan kunci API dalam persekitaran pelayan, dan membandingkan simbol, nama dan tarikh ditambah CoinMarketCap dengan rekod Aktuari. Memulangkan resit: kaedah, URL, baris curl yang menamakan pemboleh ubah kunci (bukan nilainya), status HTTP, credit_count, elapsed_ms dan cap masa CoinMarketCap. Setiap panggilan memakai kredit CoinMarketCap; pelayan ini membenarkan {max} setiap larian.",
       "id": "Id CoinMarketCap untuk disemak."
+    },
+    "cohort_table": {
+      "title": "Bagaimana nasib kumpulan aset kripto dalam ranking CoinMarketCap?",
+      "description": "Angka kohort bagi kumpulan aset kripto. `dimension` \"year\": jadual hayat kohort setiap tahun (bagi setiap 1,000 aset yang mula masuk ranking bulanan CoinMarketCap pada tahun itu, berapa masih dalam ranking selepas 12, 24, 36 dan 60 bulan; dengan `group` satu tahun, jadual penuh setiap 12 bulan dan peratus yang keluar dalam 12 bulan berikutnya). Dimensi lain (all, suku tahun ditambah, tag, rantai): bagi setiap kumpulan, bilangan aset, bilangan yang kini tidak aktif di CoinMarketCap, dan peratus itu dengan selang 95%. Dimensi atau kumpulan yang tidak dikenali memulangkan senarai yang sah. Angka dari fail terbitan Aktuari bagi snapshot dalam `snapshot`.",
+      "dimension": "\"year\" (jadual hayat ikut tahun mula ranked), atau dimensi kongsi kumpulan laman: \"all\", \"quarter\", \"tag\", \"chain\".",
+      "group": "Pilihan: satu kumpulan dalam dimensi itu (cth \"2021\", \"ethereum\", \"2021-q4\")."
     }
   },
   "notes": {
@@ -24,7 +30,9 @@
     "find_asset_none": "Tiada simbol atau nama aset yang bermula dengan “{q}” dalam snapshot ini.",
     "asset_odds": "Ranking bulanan = ranking CoinMarketCap pada hari pertama setiap bulan. Kadar kohort dan 'seumpamanya' menggambarkan kumpulan aset lepas, bukan ramalan bagi aset ini.",
     "asset_odds_choose": "{n} aset sepadan. Pilih satu dan panggil semula dengan `id`nya.",
-    "no_history": "Indeks hayat laman menyimpan sejarah ranking bulanan hanya bagi aset yang sudah keluar dari ranking; bagi aset dalam ranking, `rank_now` datang dari indeks carian dan carta penuh ada di halaman aset (`url`)."
+    "no_history": "Indeks hayat laman menyimpan sejarah ranking bulanan hanya bagi aset yang sudah keluar dari ranking; bagi aset dalam ranking, `rank_now` datang dari indeks carian dan carta penuh ada di halaman aset (`url`).",
+    "cohort_years": "still_ranked[m] = daripada setiap 1,000 aset yang mula ranked pada tahun itu, berapa masih dalam ranking bulanan m bulan kemudian (null = kohort belum setua itu). Gambaran aset lepas, bukan ramalan. Bagi kohort muda, nilai pada umur paling tua bergantung pada segelintir aset yang sampai ke umur itu.",
+    "cohort_shares": "share_inactive = bahagian aset kumpulan yang kini ditanda tidak aktif oleh CoinMarketCap (0–1), dengan selang 95%; null bila kumpulan terlalu kecil untuk laman menerbitkan kadar."
   },
   "errors": {
     "empty_query": "Beri simbol, nama atau id CoinMarketCap dalam `query`.",
@@ -42,6 +50,10 @@
     "no_cmc_key": "Tiada kunci API CoinMarketCap: tetapkan pemboleh ubah persekitaran {env} untuk pelayan ini. Tiada panggilan dibuat.",
     "live_limit": "Pelayan ini sudah membuat {max} panggilan langsung CoinMarketCap untuk larian ini. Mulakan semula untuk membenarkan lagi.",
     "cmc_unreachable": "CoinMarketCap tidak dapat dicapai. Cuba lagi sebentar lagi.",
-    "cmc_http": "CoinMarketCap menjawab HTTP {code}; lihat `cmc_error` dan resit."
+    "cmc_http": "CoinMarketCap menjawab HTTP {code}; lihat `cmc_error` dan resit.",
+    "bad_dimension": "Beri `dimension` sebagai perkataan, cth \"year\" atau \"chain\".",
+    "bad_group": "`group` mesti perkataan atau tahun pendek, cth \"2021\" atau \"ethereum\".",
+    "unknown_dimension": "Tiada dimensi “{dimension}”. Yang sah: {valid}.",
+    "unknown_group": "Tiada kumpulan “{group}” dalam dimensi {dimension}. Yang sah: {valid}."
   }
 }

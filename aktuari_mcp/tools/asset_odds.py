@@ -132,11 +132,7 @@ def _cohort(s, life, ctx):
     return out, None
 
 
-def _num(v):
-    try:
-        return float(str(v).replace(",", ""))
-    except ValueError:
-        return None
+_num = hayat._num
 
 
 def _like_this(s, data, rank_now):
@@ -188,17 +184,7 @@ def _groups(row, data, ctx):
         r = rows.get((dim, grp))
         if r is None:
             continue
-        share = _num(r["share_inactive"]) if r["share_inactive"] else None
-        out.append({
-            "dimension": dim,
-            "group": grp,
-            "n": int(r["n"]),
-            "inactive": int(r["inactive"]),
-            "share_inactive": share,
-            "lower_95": _num(r["lower_95"]) if r["lower_95"] else None,
-            "upper_95": _num(r["upper_95"]) if r["upper_95"] else None,
-            "enough_data": share is not None,
-        })
+        out.append(hayat.share_row(r))
     return out, ctx.sumber.url(path)
 
 

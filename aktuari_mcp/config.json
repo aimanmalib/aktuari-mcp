@@ -60,5 +60,15 @@
     "max_choices": 5,
     "cohort_step_months": 12,
     "exit_window_months": 12
+  },
+  "cohort_table": {
+    "year_dimension": "year",
+    "milestone_months": [
+      12,
+      24,
+      36,
+      60
+    ],
+    "max_arg_length": 64
   }
 }

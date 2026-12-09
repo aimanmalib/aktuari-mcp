@@ -21,7 +21,7 @@ class StdioCycle(unittest.TestCase):
         self.assertEqual(out[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertIn("tools", out[0]["result"]["capabilities"])
         names = [t["name"] for t in out[1]["result"]["tools"]]
-        self.assertLessEqual({"find_asset", "asset_odds", "live_check"}, set(names))
+        self.assertLessEqual({"find_asset", "asset_odds", "cohort_table", "live_check"}, set(names))
         for t in out[1]["result"]["tools"]:
             self.assertTrue(t["description"])
             self.assertEqual(t["inputSchema"]["type"], "object")
