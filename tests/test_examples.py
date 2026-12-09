@@ -54,7 +54,8 @@ class TestExamples(unittest.TestCase):
         from aktuari_mcp import __version__
         toml = (bantu.AKAR / "pyproject.toml").read_text(encoding="utf-8")
         self.assertEqual(re.search(r'^version = "([^"]+)"', toml, re.M).group(1), __version__)
-        top = re.search(r"^## (\S+)", (bantu.AKAR / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
+        # the first released heading; an "## Unreleased" block above it (Keep a Changelog) is allowed
+        top = re.search(r"^## (?!Unreleased)(\S+)", (bantu.AKAR / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
         self.assertEqual(top, __version__)
 
 
